@@ -14,8 +14,8 @@ def main():
     if not os.path.exists(data_path):
         raise FileNotFoundError("Can't find the data file.Please run download_higgs.py")
     
-    results_dir = os.path.join(base_dir, "results")
-    logs_dir = os.path.join(base_dir, "logs")
+    results_dir = os.path.join(base_dir, "results","xgboost")
+    logs_dir = os.path.join(base_dir, "logs","xgboost")
     os.makedirs(results_dir,exist_ok=True)
     os.makedirs(logs_dir,exist_ok=True)
    
@@ -30,7 +30,7 @@ def main():
         print(f"\n===== Running with seed={seed} =====")
 
         log_path = os.path.join(logs_dir,f"higgs_xgb_seed{seed}.log")
-        logger = logging.getLogger(f"seed_{seed}")
+        logger = logging.getLogger(f"xgb_seed_{seed}")
         logger.setLevel(logging.INFO)
         logger.propagate = False
         handler = logging.FileHandler(log_path, mode="w",encoding="utf-8")
@@ -98,14 +98,14 @@ def main():
         plt.ylim([0.0,1.05])
         plt.xlabel('False Positive Rate')
         plt.ylabel('True Positive Rate')
-        plt.title('Receiver Operating Characteristic(Roc)')
+        plt.title(f'ROC - XGBoost (seed={seed})')
         plt.legend(loc="lower right")
         
-        
-        plt.savefig(os.path.join(results_dir, f"roc_curve_seed{seed}.png"), bbox_inches='tight')
+        roc_path = os.path.join(results_dir,f"roc_curve_xgb_seed{seed}.png")
+        plt.savefig(roc_path, bbox_inches='tight')
         plt.close()
     
-        print(f"ROC curve saved to results/roc_curve_seed{seed}.png")
+        print(f"ROC curve saved to {roc_path}")
         
         
         results_row = {
