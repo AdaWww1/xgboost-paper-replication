@@ -35,7 +35,7 @@ COLUMNS = [
 def read_one_seed(seed):
     """Read and validate a single XGBoost result."""
 
-    path = RESULTS / f"higgs_xgb_seed{seed}.csv"
+    path = RESULTS / "xgboost" / f"higgs_xgb_seed{seed}.csv"
 
     if not path.is_file():
         raise FileNotFoundError(

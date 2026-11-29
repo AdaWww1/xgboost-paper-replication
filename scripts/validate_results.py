@@ -9,8 +9,9 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RESULTS_DIR = PROJECT_ROOT / "results"
-LOGS_DIR = PROJECT_ROOT / "logs"
+RESULTS_DIR = PROJECT_ROOT / "results" / "xgboost"
+LOGS_DIR = PROJECT_ROOT / "logs" / "xgboost"
+
 
 EXPECTED_SEEDS = [42, 123, 2026]
 EXPECTED_ROUNDS = 500
@@ -68,7 +69,7 @@ def validate_seed(seed):
     )
 
     roc_path = (
-        RESULTS_DIR / f"roc_curve_seed{seed}.png"
+        RESULTS_DIR / f"roc_curve_xgb_seed{seed}.png"
     )
 
     for path in [
