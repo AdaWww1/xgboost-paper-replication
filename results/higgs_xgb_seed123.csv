@@ -1,2 +1,0 @@
-method,time_per_tree_sec,test_auc,seed,num_rounds
-XGBoost,0.13786865139007567,0.8302177493338021,123,500
