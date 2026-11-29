@@ -1,0 +1,2 @@
+method,time_per_tree_sec,test_auc,seed,num_rounds
+sklearn_HistGB,0.06073239517211914,0.8310030822338322,123,500
