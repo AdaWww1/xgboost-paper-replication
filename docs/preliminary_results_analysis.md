@@ -29,9 +29,23 @@ The current preliminary experiments use the following configuration:
 | Evaluation Metric | Test AUC |
 
 The configuration above describes the primary
-XGBoost experiment. The sklearn HistGB baseline
-is evaluated separately using its corresponding
-training implementation.
+XGBoost experiment.
+
+The sklearn HistGradientBoostingClassifier
+(HistGB) baseline uses the following configuration:
+
+| Parameter | Value |
+|---|---|
+| Maximum Iterations | 500 |
+| Maximum Tree Depth | 8 |
+| Maximum Leaf Nodes | 255 |
+| Learning Rate | 0.1 |
+| L2 Regularization | 1.0 |
+| Early Stopping | False |
+
+Both models use the same 70/15/15
+training, validation and test split
+for each corresponding random seed.
 
 ## 3. Updated Preliminary Experimental Results
 
