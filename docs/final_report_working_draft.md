@@ -133,15 +133,43 @@ These results establish consistency among the committed experimental artifacts a
 
 However, file-level validation does not replace independent model retraining or fresh-environment reproducibility testing. These additional checks remain pending.
 
-### 3.2 Final three-seed summary (placeholder)
+### 3.2 Three-Model Statistical Summary
 
-| Model and configuration | Seeds | Test AUC, mean ± sample SD | Time/tree (s), mean ± sample SD | Validation |
-|---|---|---|---|---|
-| XGBoost, verified main run | 42, 123, 2026 | [PENDING] | [PENDING] | [PENDING] |
-| Original-paper-aligned sklearn, if feasible | 42, 123, 2026 | [PENDING] | [PENDING] | [PENDING] |
-| Modern sklearn HistGB (supplementary) | 42, 123, 2026 | [PENDING] | [PENDING] | [PENDING] |
+The latest committed experimental records cover three models across three random seeds: 42, 123 and 2026.
 
-Do not label the HistGB results as the original-paper scikit-learn reproduction.
+All three implementations use 500 boosting rounds or iterations, a maximum tree depth of 8, and a learning rate of 0.1. The same seed-specific data splitting procedure is used.
+
+The results below report the mean and sample standard deviation across the three runs.
+
+| Model | Test AUC (Mean ± SD) | Time per Tree (s, Mean ± SD) |
+|---|---:|---:|
+| XGBoost | 0.831164 ± 0.001017 | 0.180957 ± 0.013498 |
+| sklearn GBDT | 0.828321 ± 0.000728 | 13.693213 ± 0.336326 |
+| sklearn HistGB | 0.831379 ± 0.000691 | 0.059546 ± 0.001169 |
+
+**Model implementation details:**
+
+- XGBoost: `xgb.train()` with maximum depth 8, learning rate 0.1 and 500 boosting rounds.
+- sklearn GBDT: `GradientBoostingClassifier` with 500 estimators, maximum depth 8 and learning rate 0.1.
+- sklearn HistGB: `HistGradientBoostingClassifier` with 500 iterations, maximum depth 8, 255 maximum leaf nodes, L2 regularization of 1.0 and early stopping disabled.
+
+The sklearn GBDT implementation provides a conventional gradient boosting baseline. However, it has not been verified as an exact reproduction of the historical scikit-learn implementation used in the original paper.
+
+HistGB is included as a supplementary modern histogram-based baseline rather than an equivalent reproduction of the original benchmark.
+
+**Validation status:**
+
+The XGBoost records passed the implemented file-consistency validation for all three seeds (3/3 PASS). A separate basic CSV/log consistency check across the three models also passed (9/9 PASS).
+
+These checks establish consistency of the committed records but do not demonstrate independent experimental reproducibility.
+
+**Timing limitations:**
+
+The reported time-per-tree values are descriptive measurements rather than a fully controlled efficiency comparison. XGBoost training time includes evaluation on training and validation data during boosting, whereas the sklearn scripts measure the model fitting operation without including the subsequent staged AUC calculations.
+
+CPU thread settings, hardware conditions and complete environment information have not yet been fully established. Therefore, the observed timing differences should not be interpreted as definitive model speedup ratios.
+
+The results provide preliminary evidence for comparing predictive performance and computational behavior. Further controlled experiments and independent reruns are required before drawing final conclusions.
 
 ### 3.3 Paper vs. Ours (placeholder)
 
