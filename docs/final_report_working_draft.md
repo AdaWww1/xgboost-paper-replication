@@ -98,17 +98,40 @@ The existing XGBoost training-time calculation measures elapsed wall time inside
 
 ## 3. Results — insert only validated evidence
 
-### 3.1 Source-record validation (November 26, 2026)
+### 3.1 Experimental Record Validation
 
-A file-consistency audit was performed in Google Colab using `python scripts/validate_results.py`. All three XGBoost records failed the training-time consistency check: the recorded time/tree in each result CSV did not match the corresponding training log. The audit returned **0/3 PASS**. This is an artifact consistency finding; it does not independently establish that model training failed.
+An initial file-consistency audit was performed in Google Colab on November 26, 2026. All three XGBoost records failed the training-time consistency check because the result CSV files did not match the corresponding training logs.
 
-| Seed | CSV time/tree (s) | Logged time/tree (s) | Result |
+Following the updated experimental outputs and the reorganization of the repository directories, a second validation was performed on November 29, 2026.
+
+The updated `scripts/validate_results.py` successfully checked all three XGBoost seeds, including result records, training logs, 500-round AUC curves, and required ROC files.
+
+**XGBoost validation result: 3/3 PASS.**
+
+| Seed | Test AUC | Time per Tree (s) | Validation |
 |---|---:|---:|---|
-| 42 | 0.135046 | 0.1577 | Mismatch |
-| 123 | 0.137869 | 0.1774 | Mismatch |
-| 2026 | 0.147877 | 0.1797 | Mismatch |
+| 42 | 0.832240 | 0.167069 | PASS |
+| 123 | 0.830218 | 0.194028 | PASS |
+| 2026 | 0.831036 | 0.181775 | PASS |
 
-These are the repository's conflicting records, **not validated final efficiency results**. B must reconcile them before C recalculates the summary and model comparisons. The old preliminary AUC mean of approximately 0.831164 also requires traceable revalidation of the corresponding run records.
+A separate basic CSV/log consistency check was also performed for XGBoost, sklearn HistGB, and sklearn GBDT across the same three random seeds.
+
+**Three-model basic consistency result: 9/9 PASS.**
+
+The latest XGBoost records were then successfully processed using the data synchronization, statistical analysis, and visualization scripts.
+
+The updated XGBoost results were:
+
+- Mean Test AUC: 0.831164
+- Sample standard deviation of Test AUC: 0.001017
+- Mean time per tree: 0.180957 seconds
+- Sample standard deviation of time per tree: 0.013498 seconds
+
+Total training times in the preliminary analysis input were derived from time per tree multiplied by 500 boosting rounds, rather than independently measured.
+
+These results establish consistency among the committed experimental artifacts and successful execution of the analysis pipeline.
+
+However, file-level validation does not replace independent model retraining or fresh-environment reproducibility testing. These additional checks remain pending.
 
 ### 3.2 Final three-seed summary (placeholder)
 
