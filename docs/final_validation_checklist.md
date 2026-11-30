@@ -3,8 +3,8 @@
 **Course:** MIAE01 – Machine Learning Programming and Tools  
 **Project:** XGBoost: A Scalable Tree Boosting System (KDD 2016), Section 6.3 / Table 3  
 **Maintainer:** Xinyi Zhang (2260031561), project planning and integration  
-**Snapshot date:** November 29, 2026  
-**Baseline checked:** main at `006e2fa5f469` (November 28, 2026)
+**Snapshot date:** November 30, 2026
+**Baseline checked:** main at `5ab1703c6ebe` (November 29, 2026)
 
 > This is an internal *acceptance checklist*, not a claim that the remaining experiments are complete. A checked item requires linked evidence. Do not mark an experiment as verified merely because a script or CSV exists.
 
@@ -19,20 +19,23 @@
 
 **Release gate:** Create `v1.0` only after the final main commit is inspected. A Git tag points to a specific commit; it does not validate the experiments by itself.
 
-## 2. Current repository snapshot — not yet accepted
+## 2. Current repository snapshot — pending final acceptance
 
-| Item | Evidence currently in main | Status on November 29 | Next action / owner |
+| Item | Evidence currently in main | Status on November 30 | Next action / owner |
 |---|---|---|---|
-| XGBoost multi-seed implementation | `scripts/train_higgs.py` iterates seeds 42, 123, 2026 | Implemented; independent rerun pending | B executes; Xinyi reviews |
-| XGBoost file consistency | `scripts/validate_results.py`, results and logs for all three seeds | **FAIL: 0/3** in Colab validation on November 26; time/tree conflicts | B reconciles same-run artifacts; Xinyi reruns validator |
-| XGBoost preliminary statistics | `results/raw/xgb_preliminary_seed_results.csv` and `results/summary/model_summary.csv` | Provisional only; time values derived from earlier CSVs | C recalculates *after* validation passes |
-| scikit-learn HistGB implementation | `scripts/train_sklearn_histgb.py` | Script exists; modern comparison, not a strict copy of the paper's baseline | B confirms baseline protocol |
-| scikit-learn outputs | Three `logs/higgs_sklearn_seed*.log` files | No matching `results/higgs_sklearn_seed*.csv` committed to main | B supplies CSVs and execution settings |
-| Environment | `requirements.txt` | Format/version compatibility not verified; not suitable for direct pip installation as written | B repairs and tests |
-| Tree construction and compute | XGBoost currently omits explicit tree_method and nthread | Paper-setting alignment not established | B documents or runs controlled comparison |
-| Learning curves and statistical discussion | `c-analysis-verification` contains pending work | Branch diverged from main; contains training script edits | C ports analysis-only changes onto latest main |
-| Maximum depth extension | `docs/replication_plan.md` proposes 4, 6, 8, 10 | Planned, not completed | B runs; C analyses |
-| Report | Draft material in docs and preliminary tables | No validated final comparison or verdict | Xinyi integrates after B/C evidence |
+| XGBoost multi-seed implementation | `scripts/train_higgs.py`; `results/xgboost/`; `logs/xgboost/` | Results and logs for seeds 42, 123 and 2026 are committed. Independent clean-environment reruns remain pending. | B executes and documents reruns; Xinyi reviews |
+| XGBoost file consistency | `scripts/validate_results.py`; per-seed CSVs, 500-round curves, logs and ROC files | **PASS: 3/3** in Google Colab on November 29. CSV metrics, training logs and AUC curves passed the implemented consistency checks. This does not prove independent retraining. | Xinyi retains validation evidence; B performs independent reruns |
+| XGBoost preliminary statistics | `results/raw/xgb_preliminary_seed_results.csv`; `results/summary/model_summary.csv` | Updated from the three latest seed records. Mean Test AUC: 0.831164 ± 0.001017. Mean time per tree: 0.180957 ± 0.013498 seconds. Total training time in the analysis input is derived by multiplying time per tree by 500, not independently measured. | Xinyi maintains synchronization; C reviews the statistical interpretation |
+| sklearn HistGB implementation | `scripts/train_sklearn_histgb.py`; `results/sklearn_histgb/`; `logs/sklearn_histgb/` | Three-seed CSV results and logs are committed. This is a modern histogram-based baseline, not an exact reproduction of the 2016 scikit-learn benchmark. | B verifies configuration and reruns; C reviews comparison |
+| sklearn GBDT implementation | `scripts/train_sklearn.py`; `results/sklearn_gbdt/`; `logs/sklearn_gbdt/` | Three-seed results and logs are committed using `GradientBoostingClassifier`, with 500 estimators, learning rate 0.1 and maximum depth 8. Independent reruns and full comparison review remain pending. | B verifies experiment settings; C includes the model in the comparison |
+| Three-model basic file checks | Latest XGBoost, HistGB and GBDT CSV and log records | **PASS: 9/9** in Google Colab on November 29. These were basic checks of seed, round count and final CSV/log metrics. They do not replace full independent reruns or comprehensive model validation. | Xinyi retains evidence; B performs further verification |
+| Model comparison and paper reference | C's PR #5 and `docs/preliminary_results_analysis.md` | PR #5 is open and currently focuses on XGBoost versus HistGB. The newly committed GBDT results still need to be incorporated into the formal comparison. | C updates analysis; Xinyi reviews claims and limitations |
+| Environment reproducibility | `requirements.txt` and training scripts | Package requirements still use colon-separated version entries and have not passed a fresh `pip install -r requirements.txt` test. Complete environment and hardware records are pending. | B repairs and tests; Xinyi checks documentation |
+| Tree construction and computational settings | `scripts/train_higgs.py`; `scripts/train_sklearn.py` | XGBoost tree method and CPU thread configuration are not explicitly established. Timing boundaries also differ between XGBoost training and sklearn model fitting. Direct efficiency equivalence has not been established. | B documents settings; Xinyi reviews comparability |
+| Maximum-depth extension | `docs/replication_plan.md` | Maximum-depth experiments remain planned. No completed extension results have been accepted into main. | B runs experiments; C analyzes results |
+| Final report and acceptance documentation | PR #4: `docs/final_validation_checklist.md` and `docs/final_report_working_draft.md` | Working documents exist but require updates based on the November 29 experiment outputs and validation evidence. | Xinyi updates and integrates |
+
+**Current acceptance position:** XGBoost file-level consistency and preliminary statistical integration have been completed. The three-model basic CSV/log checks have also passed. Independent training reruns, clean-environment installation, controlled model comparison, and maximum-depth extension remain outstanding. Do not describe the overall paper reproduction as complete.
 
 ## 3. Mandatory acceptance gates — priority P0
 
