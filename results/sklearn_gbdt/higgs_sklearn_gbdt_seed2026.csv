@@ -1,0 +1,2 @@
+method,time_per_tree_sec,test_auc,seed,num_rounds
+sklearn_GBDT,13.398906685829163,0.8282906006526827,2026,500

@@ -14,8 +14,8 @@ def main():
     if not os.path.exists(data_path):
         raise FileNotFoundError("Can't find the data file.Please run download_higgs.py")
     
-    results_dir = os.path.join(base_dir, "results")
-    logs_dir = os.path.join(base_dir, "logs")
+    results_dir = os.path.join(base_dir, "results","sklearn_histgb")
+    logs_dir = os.path.join(base_dir, "logs","sklearn_histgb")
     os.makedirs(results_dir,exist_ok=True)
     os.makedirs(logs_dir,exist_ok=True)
    
@@ -29,8 +29,8 @@ def main():
     for seed in seeds:
         print(f"\n===== Running sklearn baseline with seed={seed} =====")
 
-        log_path = os.path.join(logs_dir,f"higgs_sklearn_seed{seed}.log")
-        logger = logging.getLogger(f"sklearn_seed_{seed}")
+        log_path = os.path.join(logs_dir,f"higgs_sklearn_histgb_seed{seed}.log")
+        logger = logging.getLogger(f"sklearn_histgb_seed_{seed}")
         logger.setLevel(logging.INFO)
         logger.propagate = False
         handler = logging.FileHandler(log_path, mode="w",encoding="utf-8")
@@ -74,25 +74,25 @@ def main():
         plt.ylim([0.0,1.05])
         plt.xlabel('False Positive Rate')
         plt.ylabel('True Positive Rate')
-        plt.title('Receiver Operating Characteristic(Roc)')
+        plt.title(f'ROC - sklearn HistGB (seed={seed})')
         plt.legend(loc="lower right")
         
-        
-        plt.savefig(os.path.join(results_dir, f"roc_curve_sklearn_seed{seed}.png"), bbox_inches='tight')
+        roc_path = os.path.join(results_dir,f"roc_curve_sklearn_histgb_seed{seed}.png")
+        plt.savefig(roc_path,bbox_inches='tight')
         plt.close()
     
-        print(f"ROC curve saved to results/roc_curve_sklearn_seed{seed}.png")
+        print(f"ROC curve saved to {roc_path}")
         
         
         results_row = {
-            "method": "ssklearn_HistGB",
+            "method": "sklearn_HistGB",
             "time_per_tree_sec":time_per_tree,
             "test_auc":auc,
             "seed":seed,
             "num_rounds": n_estimators,
         }
 
-        out_path = os.path.join(results_dir,f"higgs_sklearn_seed{seed}.csv")
+        out_path = os.path.join(results_dir,f"higgs_sklearn_histgb_seed{seed}.csv")
         pd.DataFrame([results_row]).to_csv(out_path,index=False)
         print(f"Results saved to {out_path}")
 
@@ -101,7 +101,7 @@ def main():
         handler.close()
 
     summary_df = pd.DataFrame(all_results)
-    summary_path = os.path.join(results_dir,"higgs_sklearn_seeds_summary.csv")
+    summary_path = os.path.join(results_dir,"higgs_sklearn_histgb_seeds_summary.csv")
     summary_df.to_csv(summary_path,index=False)
     print(f"Summary results saved to {summary_path}")
 
