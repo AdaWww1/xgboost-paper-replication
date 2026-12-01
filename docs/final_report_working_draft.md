@@ -39,7 +39,7 @@ These are hypotheses to test, **not established conclusions of this reproduction
 - Upstream XGBoost: https://github.com/dmlc/xgboost.
 - Upstream scikit-learn: https://github.com/scikit-learn/scikit-learn.
 - Team project: https://github.com/AdaWww1/xgboost-paper-replication.
-- Current model implementations: `scripts/train_higgs.py` and `scripts/train_sklearn_histgb.py`.
+- Current model implementations: `scripts/train_higgs.py` (XGBoost), `scripts/train_sklearn_histgb.py` (HistGradientBoostingClassifier), and `scripts/train_sklearn.py` (GradientBoostingClassifier).
 - Local data preparation: `scripts/download_higgs.py`.
 - Source-code provenance and starting upstream commit/release: **[TO VERIFY]**. Identify the library versions used, which upstream repositories were merely imported, and whether any third-party source files were actually copied or modified.
 - Relevant third-party license information: **[TO VERIFY]** from actual package/repository releases.
@@ -62,10 +62,13 @@ The data consists of a binary target and 28 numerical features. The current scri
 | XGBoost objective | binary:logistic | Check implementation |
 | XGBoost tree_method | Not explicitly set in current script | Verify actual backend setting; compare with paper |
 | XGBoost nthread | Not explicitly set in current script | Record thread count and hardware |
-| Current sklearn model | HistGradientBoostingClassifier | **Not identical to the 2016 scikit-learn baseline** |
-| sklearn max_iter / depth / learning rate | 500 / 8 / 0.1 | Confirm fitted iterations and all relevant settings |
+| sklearn HistGB model | HistGradientBoostingClassifier | Modern supplementary baseline |
+| sklearn HistGB parameters | 500 iterations, depth 8, learning rate 0.1, max_leaf_nodes 255, l2_regularization 1.0, early_stopping=False | Confirm actual fitted iterations |
+| sklearn GBDT model | GradientBoostingClassifier | Conventional gradient boosting baseline; historical equivalence not established |
+| sklearn GBDT parameters | 500 estimators, depth 8, learning rate 0.1 | Confirm actual fitted estimators |
+| GBDT preprocessing | Median imputation | Document preprocessing differences |
 
-The existing XGBoost training-time calculation measures elapsed wall time inside `xgb.train()`, including per-round train/validation evaluation. The current sklearn script times its `model.fit()` call. These boundaries and actual CPU usage need to be documented and assessed before cross-model timing conclusions are reported.
+The existing XGBoost training-time calculation measures elapsed wall time for `xgb.train()`, including per-round training and validation AUC evaluation. Both scikit-learn implementations measure the elapsed time of `model.fit()` only. These timing scopes differ, and CPU resource usage has not been fully verified. Therefore, the recorded training times should not be interpreted as a controlled efficiency comparison.
 
 ### 2.3 Environment record — complete after B provides evidence
 
@@ -90,7 +93,7 @@ The existing XGBoost training-time calculation measures elapsed wall time inside
 | HIGGS subset selection | Described in source paper; exact protocol to confirm | First 1M records | Current data script; may alter performance |
 | Train/test protocol | [TO VERIFY] | 70/15/15 train/validation/test | Supports monitoring but limits direct comparability |
 | XGBoost tree construction | Exact greedy target in current project plan | Default backend, not explicitly configured | May change speed/algorithmic comparison |
-| scikit-learn baseline | 2016 implementation in original paper | HistGradientBoostingClassifier | Different algorithmic implementation; label as supplementary |
+| scikit-learn baseline | 2016 implementation in original paper | HistGradientBoostingClassifier and GradientBoostingClassifier | HistGB is a modern supplementary baseline; GBDT provides a conventional comparison, but equivalence to the original benchmark has not been established |
 | Software versions | 2016 versions | [PENDING] modern packages | Different implementations and optimization |
 | Hardware / CPU threads | [TO VERIFY] | [PENDING] | Timing cannot be compared directly without qualification |
 | Timing protocol | Original paper benchmark | `xgb.train()` and sklearn `fit()` | Evaluation inside measured region differs |
