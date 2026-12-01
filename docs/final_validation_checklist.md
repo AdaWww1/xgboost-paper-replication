@@ -3,8 +3,8 @@
 **Course:** MIAE01 – Machine Learning Programming and Tools  
 **Project:** XGBoost: A Scalable Tree Boosting System (KDD 2016), Section 6.3 / Table 3  
 **Maintainer:** Xinyi Zhang (2260031561), project planning and integration  
-**Snapshot date:** November 30, 2026
-**Baseline checked:** main at `5ab1703c6ebe` (November 29, 2026)
+**Snapshot date:** December 1, 2026
+**Extension records checked:** integration/final-readiness-review at `b9422bfc4d1459275f78f177e8455b57960896fe` (December 1, 2026)
 
 > This is an internal *acceptance checklist*, not a claim that the remaining experiments are complete. A checked item requires linked evidence. Do not mark an experiment as verified merely because a script or CSV exists.
 
@@ -21,7 +21,7 @@
 
 ## 2. Current repository snapshot — pending final acceptance
 
-| Item | Evidence currently in main | Status on November 30 | Next action / owner |
+| Item | Repository evidence | Status on December 1 | Next action / owner |
 |---|---|---|---|
 | XGBoost multi-seed implementation | `scripts/train_higgs.py`; `results/xgboost/`; `logs/xgboost/` | Results and logs for seeds 42, 123 and 2026 are committed. Independent clean-environment reruns remain pending. | B executes and documents reruns; Xinyi reviews |
 | XGBoost file consistency | `scripts/validate_results.py`; per-seed CSVs, 500-round curves, logs and ROC files | **PASS: 3/3** in Google Colab on November 29. CSV metrics, training logs and AUC curves passed the implemented consistency checks. This does not prove independent retraining. | Xinyi retains validation evidence; B performs independent reruns |
@@ -32,10 +32,10 @@
 | Model comparison and paper reference | C's PR #5 and `docs/preliminary_results_analysis.md` | PR #5 is open and currently focuses on XGBoost versus HistGB. The newly committed GBDT results still need to be incorporated into the formal comparison. | C updates analysis; Xinyi reviews claims and limitations |
 | Environment reproducibility | `requirements.txt` and training scripts | Package requirements still use colon-separated version entries and have not passed a fresh `pip install -r requirements.txt` test. Complete environment and hardware records are pending. | B repairs and tests; Xinyi checks documentation |
 | Tree construction and computational settings | `scripts/train_higgs.py`; `scripts/train_sklearn.py` | XGBoost tree method and CPU thread configuration are not explicitly established. Timing boundaries also differ between XGBoost training and sklearn model fitting. Direct efficiency equivalence has not been established. | B documents settings; Xinyi reviews comparability |
-| Maximum-depth extension | `docs/replication_plan.md` | Maximum-depth experiments remain planned. No completed extension results have been accepted into main. | B runs experiments; C analyzes results |
+| Maximum-depth extension | `scripts/validate_extension_results.py`; `logs/extension_validation_2026-12-01.log`; extension CSVs and training logs | All 27 extension records passed file-consistency validation on December 1 (27/27 PASS). Statistical interpretation and independent retraining remain pending. | B provides experiment records; Xinyi validates; C completes statistical analysis and interpretation |
 | Final report and acceptance documentation | PR #4: `docs/final_validation_checklist.md` and `docs/final_report_working_draft.md` | Working documents exist but require updates based on the November 29 experiment outputs and validation evidence. | Xinyi updates and integrates |
 
-**Current acceptance position:** XGBoost file-level consistency and preliminary statistical integration have been completed. The three-model basic CSV/log checks have also passed. Independent training reruns, clean-environment installation, controlled model comparison, and maximum-depth extension remain outstanding. Do not describe the overall paper reproduction as complete.
+**Current acceptance position:** XGBoost file-level consistency (3/3 PASS), three-model basic CSV/log checks (9/9 PASS), and maximum-depth extension file-consistency validation (27/27 PASS) have been completed. Independent training reruns, clean-environment installation, controlled model comparison, and statistical interpretation of the extension results remain outstanding. Do not describe the overall paper reproduction as complete.
 
 ## 3. Mandatory acceptance gates — priority P0
 
@@ -51,7 +51,7 @@
 
 - [ ] **P1.1: Claim verdicts.** For each tested claim, choose Supported / Partially Supported / Not Supported / Inconclusive, supported by specific figures and logs.
 - [ ] **P1.2: Discrepancy evidence.** Quantify absolute and relative differences. Where explanations are uncertain, describe them as hypotheses. Perform a controlled check when feasible.
-- [ ] **P1.3: Extension.** Test one factor at a time, preferably max_depth = 4, 6, 8, 10 with matched seeds and budget. If the team must reduce scale, state the actual scale and limitations explicitly.
+- [ ] **P1.3: Extension.** Experimental records for max_depth = 4, 6 and 10 across all three models and three seeds have passed file-consistency validation (27/27 PASS). The depth-8 main experiments provide the reference condition. Statistical summaries, figures, computational comparability checks and interpretation remain pending. **Owner: C; Xinyi reviews.**
 - [ ] **P1.4: Provenance and license.** Document library repositories/versions, starting commit or revision where applicable, any copied/modified upstream source, licenses, and an accurate modified-file list.
 - [ ] **P1.5: Writing requirements.** Number tables/figures; include citations, group contribution statement, and an accurate AI usage statement.
 - [ ] **P1.6: Separate submission.** Produce the English final report PDF with the exact course group-number filename. The project group number is **not yet confirmed in this checklist**.
@@ -71,6 +71,8 @@
 | XGBoost statistical summary | `results/summary/model_summary.csv` | Recomputed from validated XGBoost per-seed records |
 | Three-model comparison | Final analysis outputs provided by C | Mean and sample standard deviation across three seeds, with traceable source records |
 | Figures and conclusions | `results/figures/`, `docs/preliminary_results_analysis.md` | Values match validated summaries and limitations are stated |
+| Extension validation script | `scripts/validate_extension_results.py` | All 27 extension records pass the implemented file-consistency checks |
+| Extension validation evidence | `logs/extension_validation_2026-12-01.log` | Recorded validation result, date, scope and source commit are traceable |
 | Environment manifest | `requirements.txt` and captured runtime versions | Fresh installation succeeds and pinned versions are verified |
 | Final commit | main SHA + `v1.0` tag | Tag points to the inspected and accepted main commit |
 
