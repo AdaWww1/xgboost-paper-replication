@@ -260,6 +260,26 @@ These checks establish consistency among the committed result files, training lo
 
 Independent clean-environment reruns and hardware-controlled efficiency comparisons remain pending.
 
+### Maximum-Depth Extension Validation
+
+The maximum-depth extension includes XGBoost, sklearn GBDT and sklearn HistGB at depths 4, 6 and 10, using random seeds 42, 123 and 2026.
+
+The existing depth-8 main experiments provide the reference condition.
+
+Run the following command from the repository root:
+
+~~~bash
+python scripts/validate_extension_results.py
+~~~
+
+The extension file-consistency validation performed on December 1, 2026 reported 27/27 PASS, with zero failed records.
+
+Validation evidence is available in [extension_validation_2026-12-01.log](logs/extension_validation_2026-12-01.log).
+
+The checks cover per-seed CSV records, training logs, summary CSV files, available learning curves and ROC file existence.
+
+These checks do not establish independent model retraining, identical computational environments or controlled timing equivalence. Statistical analysis and interpretation of the extension results remain pending.
+
 ### Statistical Analysis
 
 The preliminary XGBoost statistical analysis pipeline processes committed experimental result CSV files.
@@ -377,7 +397,7 @@ XGBoost and GBDT training and validation AUC curves across 500 boosting rounds a
 - The dependency file still requires correction and clean-environment installation testing.
 - The scikit-learn baselines are not exact reproductions of the original paper's benchmark.
 - Controlled timing comparisons across different implementations remain incomplete.
-- Maximum tree depth extension experiments have not yet been completed.
+- Maximum-depth extension records have passed file-consistency validation, but statistical analysis and interpretation remain pending.
 
 The results remain preliminary until independent reruns, environment verification and controlled model comparisons are completed.
 
@@ -403,6 +423,9 @@ The results remain preliminary until independent reruns, environment verificatio
 - Committed three-seed CSV results and training logs for both scikit-learn baselines.
 - Generated ROC visualizations for both baselines.
 - Completed basic file checks across XGBoost, HistGB and GBDT (9/9 PASS).
+- Committed maximum-depth extension scripts, training logs and experimental results for XGBoost, GBDT and HistGB.
+- Implemented an independent extension result validation script.
+- Completed extension file-consistency validation (27/27 PASS) and preserved the validation evidence.
 
 ### Work in Progress
 
@@ -411,11 +434,11 @@ The results remain preliminary until independent reruns, environment verificatio
 - Aligning tree construction, CPU thread settings and timing protocols.
 - Evaluating the comparability of the scikit-learn baselines with the original paper.
 - Investigating remaining differences between the reproduced results and the original paper.
-- Establishing consistent experimental settings for controlled model comparisons.
+- Establishing consistent experimental settings for controlled model comparisons.  
+- Performing statistical analysis and interpretation of the maximum-depth extension results.
 
 ### Planned Work
 
-- Conduct the maximum tree depth extension experiment.
 - Complete controlled model comparisons.
 - Finalize cross-model statistical analysis using independently verified results.
 - Prepare the final reproduction report.
@@ -423,7 +446,7 @@ The results remain preliminary until independent reruns, environment verificatio
 
 The preliminary experimental outputs and file-level consistency checks are complete.
 
-However, independent experimental reruns, environment verification, aligned timing comparisons and extension experiments remain pending.
+However, independent experimental reruns, environment verification, aligned timing comparisons and statistical interpretation of the extension experiments remain pending.
 
 Therefore, the full reproduction and comparative evaluation are still in progress.
 
