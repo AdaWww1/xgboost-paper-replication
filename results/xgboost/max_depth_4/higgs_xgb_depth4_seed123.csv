@@ -1,0 +1,2 @@
+method,max_depth,time_per_tree_sec,test_auc,seed,num_rounds
+XGBoost,4,0.1391607298851013,0.8155840200406923,123,500
