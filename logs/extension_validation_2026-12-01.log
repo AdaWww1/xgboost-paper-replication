@@ -1,0 +1,38 @@
+Maximum-depth extension file consistency validation
+Validation date: 2026-12-01
+Source commit: b9422bfc4d1459275f78f177e8455b57960896fe
+Scope: CSV, log, summary and available learning curve consistency;
+ROC file existence. No model retraining performed.
+
+PASS | xgboost | depth=4 | seed=42
+PASS | xgboost | depth=4 | seed=123
+PASS | xgboost | depth=4 | seed=2026
+PASS | xgboost | depth=6 | seed=42
+PASS | xgboost | depth=6 | seed=123
+PASS | xgboost | depth=6 | seed=2026
+PASS | xgboost | depth=10 | seed=42
+PASS | xgboost | depth=10 | seed=123
+PASS | xgboost | depth=10 | seed=2026
+PASS | sklearn_gbdt | depth=4 | seed=42
+PASS | sklearn_gbdt | depth=4 | seed=123
+PASS | sklearn_gbdt | depth=4 | seed=2026
+PASS | sklearn_gbdt | depth=6 | seed=42
+PASS | sklearn_gbdt | depth=6 | seed=123
+PASS | sklearn_gbdt | depth=6 | seed=2026
+PASS | sklearn_gbdt | depth=10 | seed=42
+PASS | sklearn_gbdt | depth=10 | seed=123
+PASS | sklearn_gbdt | depth=10 | seed=2026
+PASS | sklearn_histgb | depth=4 | seed=42
+PASS | sklearn_histgb | depth=4 | seed=123
+PASS | sklearn_histgb | depth=4 | seed=2026
+PASS | sklearn_histgb | depth=6 | seed=42
+PASS | sklearn_histgb | depth=6 | seed=123
+PASS | sklearn_histgb | depth=6 | seed=2026
+PASS | sklearn_histgb | depth=10 | seed=42
+PASS | sklearn_histgb | depth=10 | seed=123
+PASS | sklearn_histgb | depth=10 | seed=2026
+
+============================================================
+Validation result: 27/27 PASS
+Failed: 0
+============================================================
