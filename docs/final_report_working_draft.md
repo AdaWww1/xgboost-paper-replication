@@ -90,14 +90,22 @@ The existing XGBoost training-time calculation measures elapsed wall time for `x
 
 | Item | Original setup / reference | Team setup | Reason and consequence |
 |---|---|---|---|
-| HIGGS subset selection | Described in source paper; exact protocol to confirm | First 1M records | Current data script; may alter performance |
-| Train/test protocol | [TO VERIFY] | 70/15/15 train/validation/test | Supports monitoring but limits direct comparability |
-| XGBoost tree construction | Exact greedy target in current project plan | Default backend, not explicitly configured | May change speed/algorithmic comparison |
-| scikit-learn baseline | 2016 implementation in original paper | HistGradientBoostingClassifier and GradientBoostingClassifier | HistGB is a modern supplementary baseline; GBDT provides a conventional comparison, but equivalence to the original benchmark has not been established |
-| Software versions | 2016 versions | [PENDING] modern packages | Different implementations and optimization |
-| Hardware / CPU threads | [TO VERIFY] | [PENDING] | Timing cannot be compared directly without qualification |
-| Timing protocol | Original paper benchmark | `xgb.train()` and sklearn `fit()` | Evaluation inside measured region differs |
-| Random seeds | Not documented in Table 3 project reference | 42, 123, 2026 | Added repeated-run statistics |
+| HIGGS subset selection | Randomly selected subset (Sections 6.2 and 6.3) | First 1,000,000 HIGGS records | Simplified data preparation; sample composition may differ |
+| Train/test protocol | Exact split for Table 3 not explicitly reported | 70/15/15 train/validation/test | Supports validation monitoring but limits direct comparability |
+| Input features | 28 numerical features | 28 numerical features | Consistent with the original dataset |
+| Boosting rounds | 500 trees | 500 rounds or iterations | Matches the intended experimental budget |
+| Maximum tree depth | 8 | 8 in the main experiments | Matches the original setting |
+| Learning rate | 0.1 | 0.1 | Matches the original setting |
+| Column subsampling | None for the main Table 3 reference | Not explicitly configured in the XGBoost script | Actual runtime configuration requires verification |
+| XGBoost tree construction | Exact greedy algorithm | Tree method not explicitly configured | Algorithmic equivalence has not been established |
+| scikit-learn baseline | Exact greedy tree boosting implementation | HistGradientBoostingClassifier and GradientBoostingClassifier | HistGB is a modern supplementary baseline; GBDT provides a conventional comparison |
+| Software versions | Historical implementations used in the 2016 study | Modern libraries; exact versions pending | Implementation and optimization differences may affect results |
+| Hardware | Dell PowerEdge R420, two eight-core Intel Xeon E5-2470 CPUs at 2.3 GHz, 64 GB RAM | [PENDING] | Hardware equivalence has not been established |
+| CPU resources | All available cores unless otherwise specified, subject to implementation capabilities | Thread configuration not explicitly established | Direct efficiency comparisons require qualification |
+| Timing protocol | Time per tree reported in Table 3; detailed timing boundaries not explicitly reported | XGBoost training includes per-round AUC evaluation; sklearn measures model.fit() only | Timing scopes differ across current implementations |
+| Random seeds | Not explicitly reported for Table 3 | 42, 123, 2026 | Added repeated-run statistics |
+
+The original experimental settings and reference results were verified against Sections 6.2 and 6.3 and Table 3 of Chen and Guestrin (2016). Matching selected hyperparameters does not establish full experimental equivalence because data selection, tree construction methods, computational resources and timing protocols may differ.
 
 ## 3. Results — insert only validated evidence
 
