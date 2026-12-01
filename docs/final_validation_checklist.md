@@ -60,15 +60,21 @@
 
 | Evidence | File or record to inspect | Acceptance rule |
 |---|---|---|
-| XGBoost per-run metrics | `results/higgs_xgb_seed{seed}.csv` | Correct method, seed, round count, numeric AUC and positive timing |
-| XGBoost per-run log | `logs/higgs_xgb_seed{seed}.log` | All 500 rounds and final metrics agree with CSV/curve, including rounding |
-| XGBoost curves | `results/higgs_xgb_seed{seed}_curve.csv` | 500 ordered iterations, values match corresponding log |
-| sklearn per-run metrics | `results/higgs_sklearn_seed{seed}.csv` | File exists and agrees with corresponding same-run log; method label is standardized |
-| sklearn per-run log | `logs/higgs_sklearn_seed{seed}.log` | Seed, model class/configuration and metrics traceable |
-| Statistical summary | `results/summary/model_summary.csv` | Recomputed from validated per-seed records; no mixing runs |
-| Figures and conclusions | `results/figures/`, `docs/preliminary_results_analysis.md` | Values match validated summary; limitations are stated |
-| Environment manifest | `requirements.txt` and captured runtime versions | Fresh install works; pinned versions are genuine and compatible |
-| Final commit | main SHA + `v1.0` tag | Tag points to inspected, accepted main commit |
+| XGBoost per-run metrics | `results/xgboost/higgs_xgb_seed{seed}.csv` | Correct model, seed, round count, numeric AUC and positive timing |
+| XGBoost per-run log | `logs/xgboost/higgs_xgb_seed{seed}.log` | All 500 rounds and final metrics agree with the CSV and curve records |
+| XGBoost curves | `results/xgboost/higgs_xgb_seed{seed}_curve.csv` | 500 ordered iterations consistent with the corresponding log |
+| HistGB per-run metrics | `results/sklearn_histgb/higgs_sklearn_histgb_seed{seed}.csv` | Metrics agree with the corresponding training log |
+| HistGB per-run log | `logs/sklearn_histgb/higgs_sklearn_histgb_seed{seed}.log` | Seed, model configuration and final metrics are traceable |
+| GBDT per-run metrics | `results/sklearn_gbdt/higgs_sklearn_gbdt_seed{seed}.csv` | Metrics agree with the corresponding training log |
+| GBDT per-run log | `logs/sklearn_gbdt/higgs_sklearn_gbdt_seed{seed}.log` | Seed, model configuration and final metrics are traceable |
+| GBDT curves | `results/sklearn_gbdt/higgs_sklearn_seed{seed}_curve.csv` | 500 ordered iterations consistent with the corresponding experimental records |
+| XGBoost statistical summary | `results/summary/model_summary.csv` | Recomputed from validated XGBoost per-seed records |
+| Three-model comparison | Final analysis outputs provided by C | Mean and sample standard deviation across three seeds, with traceable source records |
+| Figures and conclusions | `results/figures/`, `docs/preliminary_results_analysis.md` | Values match validated summaries and limitations are stated |
+| Environment manifest | `requirements.txt` and captured runtime versions | Fresh installation succeeds and pinned versions are verified |
+| Final commit | main SHA + `v1.0` tag | Tag points to the inspected and accepted main commit |
+
+File-level consistency checks do not establish independent experimental reproducibility or controlled timing equivalence.
 
 ## 6. Validation workflow after B updates the results
 
@@ -90,7 +96,7 @@ python scripts/analyze_results.py results/raw/xgb_preliminary_seed_results.csv
 python scripts/plot_results.py
 ~~~
 
-The current analysis pipeline is XGBoost-focused; a final two-model comparison and depth-extension summary require appropriate additional validated inputs/analysis work from C. These commands alone do not train any model.
+The current analysis pipeline is XGBoost-focused; a final three-model comparison and depth-extension summary require additional validated inputs and analysis from C. These commands alone do not train any model.
 
 For a full fresh-environment test, **after B repairs requirements**, the expected script entry points are:
 
@@ -99,6 +105,7 @@ python -m pip install -r requirements.txt
 python scripts/download_higgs.py
 python scripts/train_higgs.py
 python scripts/train_sklearn_histgb.py
+python scripts/train_sklearn.py
 ~~~
 
 The HIGGS raw download is large (approximately 2.7 GB compressed according to the download script). Record real runtime and machine resources; do not invent expected times. Run the full pipeline on a machine with sufficient data storage and memory.
