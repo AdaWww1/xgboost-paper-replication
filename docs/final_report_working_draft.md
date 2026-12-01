@@ -41,8 +41,10 @@ These are hypotheses to test, **not established conclusions of this reproduction
 - Team project: https://github.com/AdaWww1/xgboost-paper-replication.
 - Current model implementations: `scripts/train_higgs.py` (XGBoost), `scripts/train_sklearn_histgb.py` (HistGradientBoostingClassifier), and `scripts/train_sklearn.py` (GradientBoostingClassifier).
 - Local data preparation: `scripts/download_higgs.py`.
-- Source-code provenance and starting upstream commit/release: **[TO VERIFY]**. Identify the library versions used, which upstream repositories were merely imported, and whether any third-party source files were actually copied or modified.
-- Relevant third-party license information: **[TO VERIFY]** from actual package/repository releases.
+- Implementation approach: The project uses the Python APIs of XGBoost and scikit-learn rather than reimplementing their underlying algorithms.
+- Third-party licenses: XGBoost is distributed under Apache-2.0, and scikit-learn under BSD-3-Clause.
+- Exact installed package versions, corresponding upstream releases and any directly copied or modified upstream source code remain subject to verification.
+- Detailed code provenance, official license references and the project-specific script inventory are documented in [code_provenance.md](code_provenance.md).
 
 The local data script downloads the original HIGGS CSV archive from UCI and writes the **first 1,000,000 rows** into `data/HIGGS_1M.csv`. This is not necessarily the same subset-selection procedure as in the original paper.
 
