@@ -3,7 +3,7 @@
 **Course:** MIAE01 – Machine Learning Programming and Tools  
 **Project:** XGBoost: A Scalable Tree Boosting System (KDD 2016), Section 6.3 / Table 3  
 **Maintainer:** Xinyi Zhang (2260031561), project planning and integration  
-**Snapshot date:** December 1, 2026
+**Snapshot date:** December 2, 2026
 **Extension records checked:** integration/final-readiness-review at `b9422bfc4d1459275f78f177e8455b57960896fe` (December 1, 2026)
 
 > This is an internal *acceptance checklist*, not a claim that the remaining experiments are complete. A checked item requires linked evidence. Do not mark an experiment as verified merely because a script or CSV exists.
@@ -21,10 +21,10 @@
 
 ## 2. Current repository snapshot — pending final acceptance
 
-| Item | Repository evidence | Status on December 1 | Next action / owner |
+| Item | Repository evidence | Status on December 2 | Next action / owner |
 |---|---|---|---|
 | XGBoost multi-seed implementation | `scripts/train_higgs.py`; `results/xgboost/`; `logs/xgboost/` | Results and logs for seeds 42, 123 and 2026 are committed. Independent clean-environment reruns remain pending. | B executes and documents reruns; Xinyi reviews |
-| XGBoost file consistency | `scripts/validate_results.py`; per-seed CSVs, 500-round curves, logs and ROC files | **PASS: 3/3** in Google Colab on November 29. CSV metrics, training logs and AUC curves passed the implemented consistency checks. This does not prove independent retraining. | Xinyi retains validation evidence; B performs independent reruns |
+| XGBoost file consistency | `scripts/validate_results.py`; per-seed CSVs, 500-round curves, logs, ROC files and `logs/xgboost_validation_2026-12-02.log` | **PASS: 3/3** in Google Colab on December 2. All three seeds passed the implemented file-consistency checks. Dated validation evidence is committed. This does not prove independent model retraining. | Xinyi retains validation evidence; B performs independent reruns |
 | XGBoost preliminary statistics | `results/raw/xgb_preliminary_seed_results.csv`; `results/summary/model_summary.csv` | Updated from the three latest seed records. Mean Test AUC: 0.831164 ± 0.001017. Mean time per tree: 0.180957 ± 0.013498 seconds. Total training time in the analysis input is derived by multiplying time per tree by 500, not independently measured. | Xinyi maintains synchronization; C reviews the statistical interpretation |
 | sklearn HistGB implementation | `scripts/train_sklearn_histgb.py`; `results/sklearn_histgb/`; `logs/sklearn_histgb/` | Three-seed CSV results and logs are committed. This is a modern histogram-based baseline, not an exact reproduction of the 2016 scikit-learn benchmark. | B verifies configuration and reruns; C reviews comparison |
 | sklearn GBDT implementation | `scripts/train_sklearn.py`; `results/sklearn_gbdt/`; `logs/sklearn_gbdt/` | Three-seed results and logs are committed using `GradientBoostingClassifier`, with 500 estimators, learning rate 0.1 and maximum depth 8. Independent reruns and full comparison review remain pending. | B verifies experiment settings; C includes the model in the comparison |
@@ -40,7 +40,7 @@
 ## 3. Mandatory acceptance gates — priority P0
 
 - [ ] **P0.1: Matching XGBoost records.** For each seed 42, 123 and 2026, the result CSV, log, 500-round training/validation AUC curve and ROC figure belong to the corresponding experimental run. Record the actual seed/configuration in the logs or run metadata. **Owner: B.**
-- [ ] **P0.2: XGBoost validation succeeds.** From an unchanged checkout, run `python scripts/validate_results.py` and obtain **3/3 PASS**. Preserve the dated terminal output or validation evidence. **Owner: Xinyi; B fixes failures.**
+- [x] **P0.2: XGBoost validation succeeds.** From an unchanged checkout at source commit `aa787f9`, ran `python scripts/validate_results.py` in Google Colab on December 2, 2026 and obtained **3/3 PASS**. Evidence: [`logs/xgboost_validation_2026-12-02.log`](../logs/xgboost_validation_2026-12-02.log). This is file-consistency validation, not independent model retraining. **Owner: Xinyi.**
 - [ ] **P0.3: Complete baseline artifacts.** Commit all scikit-learn per-seed result CSVs and logs, identify model class and hyperparameters, and verify AUC and timing consistency. Existing `validate_results.py` checks XGBoost only; scikit-learn needs its own checks. **Owner: B; Xinyi reviews.**
 - [ ] **P0.4: Fair comparison.** Use the same dataset and the same seed-specific train/test split for both models. Record both models' actual computational resources, number of fitted boosting stages/trees, and exact timing boundaries. Explain any unmatched training/validation evaluations. **Owner: B and C.**
 - [ ] **P0.5: Distinguish baseline variants.** `HistGradientBoostingClassifier` is a modern histogram-based baseline, not automatically equivalent to the original paper's scikit-learn benchmark. Add a closer baseline only if feasible; otherwise label comparisons and their limitations correctly. **Owner: B, with Xinyi reviewing the claim.**
@@ -75,6 +75,7 @@
 | Extension validation evidence | `logs/extension_validation_2026-12-01.log` | Recorded validation result, date, scope and source commit are traceable |
 | Environment manifest | `requirements.txt` and captured runtime versions | Fresh installation succeeds and pinned versions are verified |
 | Final commit | main SHA + `v1.0` tag | Tag points to the inspected and accepted main commit |
+| XGBoost validation evidence | `logs/xgboost_validation_2026-12-02.log` | Dated 3/3 PASS output and source commit recorded; file-consistency validation only |
 
 File-level consistency checks do not establish independent experimental reproducibility or controlled timing equivalence.
 
