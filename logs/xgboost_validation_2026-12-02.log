@@ -1,0 +1,17 @@
+XGBoost Main Experiment Validation
+Validation date: 2026-12-02
+Source commit: aa787f9af08e8cae7f9e3d5210f28fe5be493e1d
+Seeds: 42, 123, 2026
+Boosting rounds: 500
+Scope: CSV, logs, learning curves and ROC files.
+No independent model retraining was performed.
+
+XGBoost Experiment Validation
+--------------------------------------------------
+[PASS] Seed 42: AUC=0.832240, Time/tree=0.167069s, Rounds=500
+[PASS] Seed 123: AUC=0.830218, Time/tree=0.194028s, Rounds=500
+[PASS] Seed 2026: AUC=0.831036, Time/tree=0.181775s, Rounds=500
+--------------------------------------------------
+Passed: 3/3
+All expected result files passed validation.
+Note: file consistency checks do not replace independent experimental reruns.
