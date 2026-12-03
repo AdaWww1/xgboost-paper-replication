@@ -116,10 +116,9 @@ The HIGGS raw download is large (approximately 2.7 GB compressed according to th
 ## 7. Known integration hazards
 
 1. The current `requirements.txt` uses a colon rather than the `package==version` syntax expected for pinned requirements; the listed version combinations need confirmation.
-2. The current `train_sklearn_histgb.py` writes the model name as `ssklearn_HistGB` (extra leading "s"); B should standardize the label before final analysis.
-3. Existing sklearn logs contain final metrics but do not by themselves establish a complete, independently reproducible experiment configuration.
-4. The `c-analysis-verification` branch includes edits to `scripts/train_higgs.py`; C should migrate only reviewed analysis changes to a clean branch based on the latest main.
-5. The `v1.0` tag is a **finalization step**, not a substitute for a validation pass.
+2. Existing sklearn logs contain final metrics but do not by themselves establish a complete, independently reproducible experiment configuration.
+3. The `c-analysis-verification` branch includes edits to `scripts/train_higgs.py`; C should migrate only reviewed analysis changes to a clean branch based on the latest main.
+4. The `v1.0` tag is a **finalization step**, not a substitute for a validation pass.
 
 ## 8. Responsibility, review, and final sign-off
 
