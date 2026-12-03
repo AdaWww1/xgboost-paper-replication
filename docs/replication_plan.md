@@ -113,23 +113,29 @@ the XGBoost Python training API.
 The tree method is not explicitly specified
 in the current training script.
 
-The current scikit-learn baseline script
-uses HistGradientBoostingClassifier with
-500 boosting iterations, maximum depth 8
-and learning rate 0.1.
+The current implementation uses the XGBoost Python training API.
+The tree method and CPU thread count are not explicitly
+configured in the current training script.
 
-This histogram-based implementation differs
-from the conventional gradient boosting
-baseline originally planned for this study.
+Two scikit-learn baseline implementations are currently included:
 
-Therefore, the current baseline should be
-treated as a modern supplementary comparison
-rather than an exact reproduction of the
-original paper's scikit-learn benchmark.
+- HistGradientBoostingClassifier uses 500 iterations,
+  maximum depth 8, learning rate 0.1, max_leaf_nodes 255,
+  l2_regularization 1.0 and early_stopping=False.
 
-A closer baseline implementation and aligned
-experimental settings remain to be evaluated
-before drawing final efficiency conclusions.
+- GradientBoostingClassifier uses 500 estimators,
+  maximum depth 8 and learning rate 0.1.
+  Median imputation is applied before model training.
+
+Both baseline implementations use the same 70/15/15
+data split and random seeds (42, 123 and 2026).
+
+HistGradientBoostingClassifier is a modern histogram-based
+supplementary baseline, while GradientBoostingClassifier
+provides a conventional gradient boosting comparison.
+
+Neither implementation has been verified as an exact
+reproduction of the original paper's scikit-learn benchmark.
 
 ## 4. Environment and Reproducibility
 
@@ -181,47 +187,43 @@ experimental settings.
 
 ### Current Implementation Status
 
-The updated XGBoost training script now
-supports a multi-seed experiment loop using
-random seeds 42, 123 and 2026.
+The updated XGBoost training script supports a multi-seed
+experiment using random seeds 42, 123 and 2026.
 
-The repository contains XGBoost result CSV
-files, training logs, AUC curves and ROC
-visualizations for all three seeds.
+The repository contains per-seed XGBoost result CSV files,
+training logs, AUC curves and ROC visualizations.
 
-However, a validation performed on
-November 26, 2026 identified inconsistencies
-between the training times recorded in
-the CSV files and the corresponding logs.
+The committed XGBoost outputs were validated using
+scripts/validate_results.py.
 
 The validation results were:
 
-- Seed 42: Training time mismatch.
-- Seed 123: Training time mismatch.
-- Seed 2026: Training time mismatch.
+- Seed 42: PASS
+- Seed 123: PASS
+- Seed 2026: PASS
 
-The validation outcome was 0/3 PASS.
+The validation outcome was 3/3 PASS.
 
-The cause of these discrepancies has not
-yet been confirmed. The training workstream
-will review and reconcile the corresponding
-experimental records.
+The validation script checks the consistency of result CSV
+files, training logs, AUC curves and ROC visualizations,
+including the final Test AUC and time-per-tree values.
 
-The existing training-time statistics
-remain preliminary and should not be used
-as validated evidence of training efficiency.
+Two scikit-learn baseline implementations have also been
+added: HistGradientBoostingClassifier and
+GradientBoostingClassifier.
 
-A scikit-learn baseline script using
-HistGradientBoostingClassifier has also
-been added to the repository.
+Three-seed result CSV files and training logs for both
+baselines have been committed.
 
-Preliminary baseline logs are available
-for three seeds, but corresponding result
-CSV files have not yet been committed.
+Basic file checks across XGBoost, HistGB and GBDT
+were reported as 9/9 PASS.
 
-Independent experimental reruns, baseline
-alignment and environment verification
-remain necessary before final comparison.
+These checks do not establish independent experimental
+reruns, full reproducibility or controlled timing equivalence.
+
+Independent clean-environment reruns, complete environment
+verification and fair timing comparisons remain necessary
+before drawing final conclusions about training efficiency.
 
 ## 6. Evaluation Method
 
@@ -250,6 +252,11 @@ training and validation AUC.
 
 Dataset loading, data splitting, test-set
 prediction and ROC plotting are excluded.
+
+In contrast, the current scikit-learn scripts measure only
+the execution time of model.fit(). Therefore, the timing
+scopes are not fully aligned with the current XGBoost
+implementation.
 
 This timing definition must be considered
 when comparing our results with the paper.
@@ -304,9 +311,9 @@ full Higgs-1M reproduction results.
 | Software | 2016 implementations | Modern libraries | Software availability |
 | Hardware | Original benchmark machine | To be documented | Hardware availability |
 | Random seeds | Not specified for Table 3 | 42, 123, 2026 | Repeated evaluation |
-| Training-time measurement | Paper benchmark protocol | Training with per-round AUC evaluation | Timing alignment pending |
-| scikit-learn baseline | Original paper benchmark | HistGradientBoostingClassifier | Algorithmic alignment pending |
-| Result consistency | Matched experiment records | Training-time mismatches across three seeds | Revalidation pending |
+| Training-time measurement | Paper benchmark protocol | XGBoost: elapsed time for xgb.train(), including per-round training and validation AUC evaluation; scikit-learn: elapsed time for model.fit() only | Timing scopes differ; controlled comparison remains pending |
+| scikit-learn baseline | Original paper benchmark | HistGradientBoostingClassifier and GradientBoostingClassifier | Supplementary implementations; equivalence to the original benchmark has not been established |
+| Result consistency | Matched experiment records | XGBoost file-consistency validation: 3/3 PASS; basic CSV/log checks across XGBoost, HistGB and GBDT: 9/9 PASS | Checks establish file consistency, not independent reruns or full reproducibility |
 
 The current results are preliminary
 reproduction results.
