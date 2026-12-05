@@ -3,7 +3,7 @@
 **Course:** MIAE01 – Machine Learning Programming and Tools  
 **Project:** XGBoost: A Scalable Tree Boosting System (KDD 2016), Section 6.3 / Table 3  
 **Maintainer:** Xinyi Zhang (2260031561), project planning and integration  
-**Snapshot date:** December 2, 2026
+**Snapshot date:** December 5, 2026
 **Extension records checked:** integration/final-readiness-review at `b9422bfc4d1459275f78f177e8455b57960896fe` (December 1, 2026)
 
 > This is an internal *acceptance checklist*, not a claim that the remaining experiments are complete. A checked item requires linked evidence. Do not mark an experiment as verified merely because a script or CSV exists.
@@ -21,7 +21,7 @@
 
 ## 2. Current repository snapshot — pending final acceptance
 
-| Item | Repository evidence | Status on December 2 | Next action / owner |
+| Item | Repository evidence | Status on December 5 | Next action / owner |
 |---|---|---|---|
 | XGBoost multi-seed implementation | `scripts/train_higgs.py`; `results/xgboost/`; `logs/xgboost/` | Results and logs for seeds 42, 123 and 2026 are committed. Independent clean-environment reruns remain pending. | B executes and documents reruns; Xinyi reviews |
 | XGBoost file consistency | `scripts/validate_results.py`; per-seed CSVs, 500-round curves, logs, ROC files and `logs/xgboost_validation_2026-12-02.log` | **PASS: 3/3** in Google Colab on December 2. All three seeds passed the implemented file-consistency checks. Dated validation evidence is committed. This does not prove independent model retraining. | Xinyi retains validation evidence; B performs independent reruns |
@@ -30,12 +30,12 @@
 | sklearn GBDT implementation | `scripts/train_sklearn.py`; `results/sklearn_gbdt/`; `logs/sklearn_gbdt/` | Three-seed results and logs are committed using `GradientBoostingClassifier`, with 500 estimators, learning rate 0.1 and maximum depth 8. Independent reruns and full comparison review remain pending. | B verifies experiment settings; C includes the model in the comparison |
 | Three-model basic file checks | Latest XGBoost, HistGB and GBDT CSV and log records | **PASS: 9/9** in Google Colab on November 29. These were basic checks of seed, round count and final CSV/log metrics. They do not replace full independent reruns or comprehensive model validation. | Xinyi retains evidence; B performs further verification |
 | Model comparison and paper reference | C's PR #5 and `docs/preliminary_results_analysis.md` | PR #5 is open and currently focuses on XGBoost versus HistGB. The newly committed GBDT results still need to be incorporated into the formal comparison. | C updates analysis; Xinyi reviews claims and limitations |
-| Environment reproducibility | `requirements.txt` and training scripts | Package requirements still use colon-separated version entries and have not passed a fresh `pip install -r requirements.txt` test. Complete environment and hardware records are pending. | B repairs and tests; Xinyi checks documentation |
+| Environment reproducibility | `requirements.txt`; `logs/clean_environment_validation_2026-12-05.log` | **PASS:** Pinned dependencies installed successfully in an isolated Google Colab environment on December 5. All five libraries imported successfully, pip check reported no broken requirements, and both validation scripts passed (3/3 and 27/27). Original training environment remains unverified. | B corrected dependencies; Xinyi independently verified installation and documented evidence |
 | Tree construction and computational settings | `scripts/train_higgs.py`; `scripts/train_sklearn.py` | XGBoost tree method and CPU thread configuration are not explicitly established. Timing boundaries also differ between XGBoost training and sklearn model fitting. Direct efficiency equivalence has not been established. | B documents settings; Xinyi reviews comparability |
 | Maximum-depth extension | `scripts/validate_extension_results.py`; `logs/extension_validation_2026-12-01.log`; extension CSVs and training logs | All 27 extension records passed file-consistency validation on December 1 (27/27 PASS). Statistical interpretation and independent retraining remain pending. | B provides experiment records; Xinyi validates; C completes statistical analysis and interpretation |
 | Final report and acceptance documentation | PR #4: `docs/final_validation_checklist.md` and `docs/final_report_working_draft.md` | Working documents exist but require updates based on the November 29 experiment outputs and validation evidence. | Xinyi updates and integrates |
 
-**Current acceptance position:** XGBoost file-level consistency (3/3 PASS), three-model basic CSV/log checks (9/9 PASS), and maximum-depth extension file-consistency validation (27/27 PASS) have been completed. Independent training reruns, clean-environment installation, controlled model comparison, and statistical interpretation of the extension results remain outstanding. Do not describe the overall paper reproduction as complete.
+**Current acceptance position:** XGBoost file-level consistency (3/3 PASS), three-model basic CSV/log checks (9/9 PASS), maximum-depth extension file-consistency validation (27/27 PASS), and independent clean-environment installation and dependency verification have been completed. Independent model retraining, verification of the original training environment, controlled model comparison and statistical interpretation of the extension results remain outstanding. Do not describe the overall paper reproduction as complete.
 
 ## 3. Mandatory acceptance gates — priority P0
 
@@ -44,7 +44,7 @@
 - [ ] **P0.3: Complete baseline artifacts.** Commit all scikit-learn per-seed result CSVs and logs, identify model class and hyperparameters, and verify AUC and timing consistency. Existing `validate_results.py` checks XGBoost only; scikit-learn needs its own checks. **Owner: B; Xinyi reviews.**
 - [ ] **P0.4: Fair comparison.** Use the same dataset and the same seed-specific train/test split for both models. Record both models' actual computational resources, number of fitted boosting stages/trees, and exact timing boundaries. Explain any unmatched training/validation evaluations. **Owner: B and C.**
 - [ ] **P0.5: Distinguish baseline variants.** `HistGradientBoostingClassifier` is a modern histogram-based baseline, not automatically equivalent to the original paper's scikit-learn benchmark. Add a closer baseline only if feasible; otherwise label comparisons and their limitations correctly. **Owner: B, with Xinyi reviewing the claim.**
-- [ ] **P0.6: Fresh environment reproducibility.** Fix package requirement syntax and test `pip install -r requirements.txt` in a new Colab or conda environment; capture actual Python/library versions, OS, CPU configuration and memory. **Owner: B; Xinyi independently verifies README.**
+- [x] **P0.6: Fresh environment reproducibility.** The pinned dependency file was corrected by B and independently verified by Xinyi in an isolated Google Colab environment on December 5, 2026, using source commit `87f17ca`. Dependency installation, library imports, pip check and both validation scripts passed. Python/library versions, OS, CPU and memory were recorded. Evidence: [`logs/clean_environment_validation_2026-12-05.log`](../logs/clean_environment_validation_2026-12-05.log). This verifies the validation environment, not the original training environment or independent model retraining. **Owners: B and Xinyi.**
 - [ ] **P0.7: Final paper comparison.** Report Test AUC and time/tree mean ± sample SD over at least three valid seeds; provide Paper vs. Ours values and absolute/relative gaps; link each number to committed artifacts. Do not present the old timing numbers as validated. **Owner: C; Xinyi reviews.**
 
 ## 4. Report requirements — priority P1
@@ -73,7 +73,7 @@
 | Figures and conclusions | `results/figures/`, `docs/preliminary_results_analysis.md` | Values match validated summaries and limitations are stated |
 | Extension validation script | `scripts/validate_extension_results.py` | All 27 extension records pass the implemented file-consistency checks |
 | Extension validation evidence | `logs/extension_validation_2026-12-01.log` | Recorded validation result, date, scope and source commit are traceable |
-| Environment manifest | `requirements.txt` and captured runtime versions | Fresh installation succeeds and pinned versions are verified |
+| Environment manifest | `requirements.txt`; `logs/clean_environment_validation_2026-12-05.log` | Clean installation, pinned versions, dependency consistency, library imports and validation script execution verified |
 | Final commit | main SHA + `v1.0` tag | Tag points to the inspected and accepted main commit |
 | XGBoost validation evidence | `logs/xgboost_validation_2026-12-02.log` | Dated 3/3 PASS output and source commit recorded; file-consistency validation only |
 
@@ -101,7 +101,7 @@ python scripts/plot_results.py
 
 The current analysis pipeline is XGBoost-focused; a final three-model comparison and depth-extension summary require additional validated inputs and analysis from C. These commands alone do not train any model.
 
-For a full fresh-environment test, **after B repairs requirements**, the expected script entry points are:
+Following successful clean-environment dependency verification, the remaining independent model retraining can be performed using the following script entry points:
 
 ~~~bash
 python -m pip install -r requirements.txt
@@ -115,7 +115,7 @@ The HIGGS raw download is large (approximately 2.7 GB compressed according to th
 
 ## 7. Known integration hazards
 
-1. The current `requirements.txt` uses a colon rather than the `package==version` syntax expected for pinned requirements; the listed version combinations need confirmation.
+1. Dependency installation has been verified in an isolated environment. The original training environment, runtime configuration and independent model retraining remain unverified.
 2. Existing sklearn logs contain final metrics but do not by themselves establish a complete, independently reproducible experiment configuration.
 3. The `c-analysis-verification` branch includes edits to `scripts/train_higgs.py`; C should migrate only reviewed analysis changes to a clean branch based on the latest main.
 4. The `v1.0` tag is a **finalization step**, not a substitute for a validation pass.
