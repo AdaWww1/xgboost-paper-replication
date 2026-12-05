@@ -223,9 +223,39 @@ The GradientBoostingClassifier baseline is a separate conventional scikit-learn 
 
 The XGBoost tree method and CPU thread configuration are not explicitly pinned in the current training script.
 
-The requirements.txt file still needs conversion to standard pip requirements syntax and verification through a clean environment installation.
 
-Complete hardware and software environment information and independent reproducibility checks remain pending.
+### Clean Environment Verification
+
+The pinned dependencies in `requirements.txt` were successfully installed in an isolated Google Colab virtual environment on December 5, 2026.
+
+| Component | Verified version / configuration |
+|---|---|
+| Python | 3.13.18 |
+| XGBoost | 2.0.3 |
+| scikit-learn | 1.9.1 |
+| pandas | 3.0.6 |
+| NumPy | 2.5.3 |
+| Matplotlib | 3.11.2 |
+| Operating system | Linux x86_64 |
+| CPU | Intel Xeon @ 2.20 GHz, 2 logical CPUs |
+| Memory | 12 GiB |
+
+Install and check the dependencies in an isolated Python environment:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+For non-interactive plotting in Colab or other headless environments, set `MPLBACKEND=Agg`.
+
+All five required libraries were imported successfully. The dependency consistency check reported no broken requirements.
+
+Both validation scripts executed successfully in the isolated environment, with 3/3 PASS for the XGBoost main experiments and 27/27 PASS for the maximum-depth extension.
+
+Evidence: [Clean environment validation log](logs/clean_environment_validation_2026-12-05.log).
+
+The recorded hardware and software configuration describes the independent validation environment, not necessarily the original training environment. Independent model retraining and controlled timing comparisons remain pending.
 
 ### Result Validation
 
@@ -394,7 +424,7 @@ XGBoost and GBDT training and validation AUC curves across 500 boosting rounds a
 - Independent clean-environment reruns remain pending.
 - The XGBoost tree construction method is not explicitly configured.
 - CPU thread settings and complete hardware information have not been verified.
-- The dependency file still requires correction and clean-environment installation testing.
+- Dependency installation and validation script execution have passed in an isolated environment; the original training environment and independent model retraining remain unverified.
 - The scikit-learn baselines are not exact reproductions of the original paper's benchmark.
 - Controlled timing comparisons across different implementations remain incomplete.
 - Maximum-depth extension records have passed file-consistency validation, but statistical analysis and interpretation remain pending.
@@ -426,11 +456,13 @@ The results remain preliminary until independent reruns, environment verificatio
 - Committed maximum-depth extension scripts, training logs and experimental results for XGBoost, GBDT and HistGB.
 - Implemented an independent extension result validation script.
 - Completed extension file-consistency validation (27/27 PASS) and preserved the validation evidence.
+- Corrected the pinned dependency file and completed independent clean-environment installation, dependency consistency checks, library imports and validation script execution.
+- Preserved the clean-environment validation log with actual hardware, software versions and source commit information.
 
 ### Work in Progress
 
 - Independently rerunning the multi-seed experiments in a clean environment.
-- Validating dependencies and environment settings.
+- Verifying the original training environment and runtime configuration.
 - Aligning tree construction, CPU thread settings and timing protocols.
 - Evaluating the comparability of the scikit-learn baselines with the original paper.
 - Investigating remaining differences between the reproduced results and the original paper.
@@ -446,7 +478,7 @@ The results remain preliminary until independent reruns, environment verificatio
 
 The preliminary experimental outputs and file-level consistency checks are complete.
 
-However, independent experimental reruns, environment verification, aligned timing comparisons and statistical interpretation of the extension experiments remain pending.
+However, independent experimental reruns, verification of the original training environment, aligned timing comparisons and statistical interpretation of the extension experiments remain pending.
 
 Therefore, the full reproduction and comparative evaluation are still in progress.
 
