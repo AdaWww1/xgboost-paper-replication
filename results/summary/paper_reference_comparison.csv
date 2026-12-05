@@ -1,0 +1,5 @@
+﻿model,metric,paper_value,our_mean,absolute_difference,relative_difference_percent,interpretation
+XGBoost,Test AUC,0.8304,0.8311644471634465,0.00076444716344648,0.09205770272717727,Numerical reference; dataset and setup differ.
+sklearn HistGB,Test AUC,0.8302,0.8313793838828029,0.0011793838828028091,0.14206021233471564,Not the same algorithm as the paper's sklearn baseline.
+XGBoost,Time per Tree (s),0.6841,0.18095710118611652,,,Not directly comparable: hardware and timing scope differ.
+sklearn HistGB,Time per Tree (s),28.51,0.05954586299260457,,,"Not directly comparable: different baseline algorithm, hardware and timing scope."
