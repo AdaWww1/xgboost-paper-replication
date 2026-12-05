@@ -223,6 +223,26 @@ The GradientBoostingClassifier baseline is a separate conventional scikit-learn 
 
 The XGBoost tree method and CPU thread configuration are not explicitly pinned in the current training script.
 
+### Local Development and Experimental Environment
+
+The original experiments were developed and executed in the following local environment:
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| CPU | AMD Ryzen 7 6800HS Creator Edition |
+| Memory | 16 GB RAM |
+| GPU | No discrete GPU; CPU-based execution |
+| Python | 3.14.7 |
+| XGBoost | 2.0.3 |
+| scikit-learn | 1.9.1 |
+| pandas | 3.0.6 |
+| NumPy | 2.5.3 |
+| Matplotlib | 3.11.2 |
+
+A clean local Python virtual environment was also created to check package imports and dependency consistency.
+
+The isolated Google Colab environment described in the Clean Environment Verification section was used for independent dependency installation and validation-script checks. Its hardware and software configuration should not be confused with the original local experimental environment.
 
 ### Clean Environment Verification
 
