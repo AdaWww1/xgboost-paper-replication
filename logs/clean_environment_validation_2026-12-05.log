@@ -1,0 +1,169 @@
+Clean Environment Validation
+Validation date: 2026-12-05 23:49:10 UTC+8
+Environment: Google Colab / isolated virtualenv
+Matplotlib backend: Agg
+Scope: dependency installation, imports and file consistency.
+No independent model retraining was performed.
+Hardware recorded below is the validation environment,
+not necessarily the original training environment.
+
+=== Source commit ===
+87f17cab4dde7e54a61af6845be6223b5ca575b8
+
+Exit code: 0
+
+=== Requirements ===
+xgboost==2.0.3
+scikit-learn==1.9.1
+pandas==3.0.6
+numpy==2.5.3
+matplotlib==3.11.2
+Exit code: 0
+
+=== Python version ===
+Python 3.13.18
+
+Exit code: 0
+
+=== Operating system ===
+Linux aa67bd6e7938 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+Exit code: 0
+
+=== CPU information ===
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+CPU family:                              6
+Model:                                   79
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                4399.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               32 KiB (1 instance)
+L1i cache:                               32 KiB (1 instance)
+L2 cache:                                256 KiB (1 instance)
+L3 cache:                                55 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Vulnerable
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Mitigation; PTE Inversion
+Vulnerability Mds:                       Vulnerable; SMT Host state unknown
+Vulnerability Meltdown:                  Vulnerable
+Vulnerability Mmio stale data:           Vulnerable
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Vulnerable
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+Vulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Vulnerable
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Vulnerable
+Vulnerability Vmscape:                   Not affected
+
+Exit code: 0
+
+=== Memory information ===
+               total        used        free      shared  buff/cache   available
+Mem:            12Gi       1.0Gi       7.8Gi       4.3Mi       4.2Gi        11Gi
+Swap:             0B          0B          0B
+
+Exit code: 0
+
+=== Installed package versions ===
+XGBoost: 2.0.3
+scikit-learn: 1.9.1
+pandas: 3.0.6
+NumPy: 2.5.3
+Matplotlib: 3.11.2
+
+Exit code: 0
+
+=== Installed dependencies ===
+cloudpickle==3.1.3
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+joblib==1.6.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+narwhals==2.30.0
+numpy==2.5.3
+packaging==26.4
+pandas==3.0.6
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+scikit-learn==1.9.1
+scipy==1.18.1
+threadpoolctl==3.8.0
+tzdata==2026.6
+xgboost==2.0.3
+
+Exit code: 0
+
+=== Dependency consistency ===
+No broken requirements found.
+
+Exit code: 0
+
+=== Main experiment validation ===
+XGBoost Experiment Validation
+--------------------------------------------------
+[PASS] Seed 42: AUC=0.832240, Time/tree=0.167069s, Rounds=500
+[PASS] Seed 123: AUC=0.830218, Time/tree=0.194028s, Rounds=500
+[PASS] Seed 2026: AUC=0.831036, Time/tree=0.181775s, Rounds=500
+--------------------------------------------------
+Passed: 3/3
+All expected result files passed validation.
+Note: file consistency checks do not replace independent experimental reruns.
+
+Exit code: 0
+
+=== Extension experiment validation ===
+PASS | xgboost | depth=4 | seed=42
+PASS | xgboost | depth=4 | seed=123
+PASS | xgboost | depth=4 | seed=2026
+PASS | xgboost | depth=6 | seed=42
+PASS | xgboost | depth=6 | seed=123
+PASS | xgboost | depth=6 | seed=2026
+PASS | xgboost | depth=10 | seed=42
+PASS | xgboost | depth=10 | seed=123
+PASS | xgboost | depth=10 | seed=2026
+PASS | sklearn_gbdt | depth=4 | seed=42
+PASS | sklearn_gbdt | depth=4 | seed=123
+PASS | sklearn_gbdt | depth=4 | seed=2026
+PASS | sklearn_gbdt | depth=6 | seed=42
+PASS | sklearn_gbdt | depth=6 | seed=123
+PASS | sklearn_gbdt | depth=6 | seed=2026
+PASS | sklearn_gbdt | depth=10 | seed=42
+PASS | sklearn_gbdt | depth=10 | seed=123
+PASS | sklearn_gbdt | depth=10 | seed=2026
+PASS | sklearn_histgb | depth=4 | seed=42
+PASS | sklearn_histgb | depth=4 | seed=123
+PASS | sklearn_histgb | depth=4 | seed=2026
+PASS | sklearn_histgb | depth=6 | seed=42
+PASS | sklearn_histgb | depth=6 | seed=123
+PASS | sklearn_histgb | depth=6 | seed=2026
+PASS | sklearn_histgb | depth=10 | seed=42
+PASS | sklearn_histgb | depth=10 | seed=123
+PASS | sklearn_histgb | depth=10 | seed=2026
+
+============================================================
+Validation result: 27/27 PASS
+Failed: 0
+============================================================
+
+Exit code: 0
