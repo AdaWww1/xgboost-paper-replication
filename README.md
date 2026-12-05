@@ -240,10 +240,6 @@ The original experiments were developed and executed in the following local envi
 | NumPy | 2.5.3 |
 | Matplotlib | 3.11.2 |
 
-A clean local Python virtual environment was also created to check package imports and dependency consistency.
-
-The isolated Google Colab environment described in the Clean Environment Verification section was used for independent dependency installation and validation-script checks. Its hardware and software configuration should not be confused with the original local experimental environment.
-
 ### Clean Environment Verification
 
 The pinned dependencies in `requirements.txt` were successfully installed in an isolated Google Colab virtual environment on December 5, 2026.
