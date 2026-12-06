@@ -20,21 +20,23 @@ The main focus is the classification experiment in the original paper. We plan t
 
 ## 3. Starting Code
 
-**Official XGBoost Repository:**
-https://github.com/dmlc/xgboost
+The project uses existing machine learning libraries through their Python APIs and develops its own scripts for dataset preparation, model training, result validation and statistical analysis.
 
-**Scikit-learn Repository:**
-https://github.com/scikit-learn/scikit-learn
+| Software | Installed Version | Upstream Release | Corresponding Source Commit |
+|---|---|---|---|
+| XGBoost | 2.0.3 | [v2.0.3](https://github.com/dmlc/xgboost/tree/v2.0.3) | [82d846b](https://github.com/dmlc/xgboost/commit/82d846bbeb83c652a0b1dff0e3519e67569c4a3d) |
+| scikit-learn | 1.9.1 | [1.9.1](https://github.com/scikit-learn/scikit-learn/tree/1.9.1) | [866c0f5](https://github.com/scikit-learn/scikit-learn/commit/866c0f51e7560ef0303cbcc5f159df5382ea9e3f) |
 
-The project uses existing machine learning
-libraries and develops its own Python scripts
-for dataset preparation, model training,
-result validation and analysis.
+### Third-Party Licenses
 
-The exact installed library versions,
-corresponding upstream source revisions
-where applicable, and license information
-will be documented before final submission.
+- XGBoost: [Apache-2.0 License](licenses/XGBoost-LICENSE.txt)
+- scikit-learn: [BSD-3-Clause License](licenses/scikit-learn-LICENSE.txt)
+
+The source commits above identify the upstream releases corresponding to the verified installed package versions. They do not imply that the team directly checked out or modified those upstream source revisions.
+
+The project-specific script inventory and implementation provenance are documented in [Code Provenance](docs/code_provenance.md).
+
+The installed package versions were independently verified in an isolated Google Colab environment on December 5, 2026.
 
 ## 4. Reproduction Scope
 
