@@ -272,6 +272,40 @@ Evidence: [Clean environment validation log](logs/clean_environment_validation_2
 
 The recorded hardware and software configuration describes the independent validation environment, not necessarily the original training environment. Independent model retraining and controlled timing comparisons remain pending.
 
+### Running the Main Experiments
+
+From the repository root, install the pinned dependencies, prepare the dataset, and run the three main model implementations:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/download_higgs.py
+python scripts/train_higgs.py
+python scripts/train_sklearn_histgb.py
+python scripts/train_sklearn.py
+```
+
+Each training script runs three random seeds (42, 123 and 2026) with 500 boosting rounds or iterations and a maximum tree depth of 8.
+
+Expected outputs:
+
+- XGBoost: `results/xgboost/` and `logs/xgboost/`
+- sklearn HistGB: `results/sklearn_histgb/` and `logs/sklearn_histgb/`
+- sklearn GBDT: `results/sklearn_gbdt/` and `logs/sklearn_gbdt/`
+
+Based on the recorded mean time per tree, the approximate timed training duration per seed is:
+
+| Model | Recorded mean training duration per seed |
+|---|---:|
+| XGBoost | 90.5 seconds |
+| sklearn HistGB | 29.8 seconds |
+| sklearn GBDT | 114.1 minutes |
+
+These durations are derived from the recorded mean time per tree multiplied by 500 rounds. They exclude additional processing outside the respective timed intervals and are not guaranteed runtimes in a new environment.
+
+The timing scopes differ across implementations. Independent clean-environment model retraining has not yet been verified.
+
+Running the training scripts will overwrite the corresponding existing experiment outputs. Use a separate checkout when performing independent reproducibility tests.
+
 ### Result Validation
 
 The committed XGBoost experimental outputs can be checked using:
