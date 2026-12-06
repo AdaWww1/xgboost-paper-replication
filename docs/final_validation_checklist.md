@@ -4,7 +4,7 @@
 **Project:** XGBoost: A Scalable Tree Boosting System (KDD 2016), Section 6.3 / Table 3  
 **Maintainer:** Xinyi Zhang (2260031561), project planning and integration  
 **Snapshot date:** December 6, 2026  
-**Final statistical integration:** PR #9, merge commit `427f3d5`
+**Final statistical integration:** PR #9 (three-model statistical analysis) and PR #10 (supplementary paired-seed AUC audit).
 
 This checklist records the current acceptance status of the repository. File-consistency validation and dependency verification do not establish independent experimental reproduction.
 
@@ -38,12 +38,15 @@ The release tag identifies the submitted repository version and does not imply c
 | Maximum-depth statistical analysis | Completed | `results/summary/final_depth_summary.csv` |
 | Final analysis figures | Completed | `results/figures/final_depth_*.png` |
 | Final statistical analysis report | Completed | `docs/final_results_analysis.md` |
+| Supplementary paired-seed AUC audit | PASS (3 seeds, 3 model pairs) | `docs/paired_seed_statistical_audit.md`; `scripts/paired_seed_auc_analysis.py` |
 | Original training environment | Reported by B | README |
 | Code provenance documentation | Updated | `docs/code_provenance.md` |
 | Independent full model retraining | Not completed | Outstanding limitation |
 | Controlled training-efficiency comparison | Inconclusive | Timing scopes and computational settings differ |
 
 PR #9 integrates the final three-model statistical analysis, paper comparison and maximum-depth extension results into main.
+
+PR #10 adds a supplementary paired-seed AUC audit using the same three random seeds across the three models. It reports three pairwise comparisons using existing experimental records, without additional model training.
 
 PR #5 was closed because its earlier analysis was superseded by PR #9. Earlier individual contributions remain documented in the Git history.
 
@@ -54,6 +57,8 @@ PR #5 was closed because its earlier analysis was superseded by PR #9. Earlier i
 - [x] Maximum-depth extension file-consistency validation: 27/27 PASS.
 - [x] Final summary-to-per-run CSV consistency: 36/36 records matched.
 - [x] Three random seeds used: 42, 123 and 2026.
+- [x] Supplementary paired-seed AUC audit completed: 3 seeds and 3 model pairs.
+- [x] Paired AUC differences and summary statistics generated from existing records; no model retraining performed.
 - [x] Main experiment and extension records available for all three models.
 - [x] HistGB identified as a supplementary modern baseline.
 - [x] GBDT identified as a conventional baseline without claiming exact historical equivalence.
@@ -107,6 +112,10 @@ Detailed evidence is available in [Final Statistical Analysis](final_results_ana
 | Test AUC figure | `results/figures/final_depth_auc_comparison.png` |
 | Training-time figure | `results/figures/final_depth_time_comparison.png` |
 | Final statistical analysis | `docs/final_results_analysis.md` |
+| Paired-seed statistical audit | `docs/paired_seed_statistical_audit.md` |
+| Paired-seed AUC analysis script | `scripts/paired_seed_auc_analysis.py` |
+| Per-seed paired AUC differences | `results/summary/paired_seed_auc_differences.csv` |
+| Paired-seed comparison summary | `results/summary/paired_seed_auc_summary.csv` |
 | Code provenance | `docs/code_provenance.md` |
 | Pinned dependencies | `requirements.txt` |
 
@@ -123,6 +132,7 @@ python scripts/validate_results.py
 python scripts/validate_extension_results.py
 python scripts/analyze_final_results.py
 python scripts/plot_final_results.py
+python scripts/paired_seed_auc_analysis.py
 ```
 
 Expected file-consistency results:
@@ -132,6 +142,7 @@ Expected file-consistency results:
 - Final statistical analysis: 36/36 records matched.
 - Main model comparison: 3 groups.
 - Maximum-depth analysis: 12 model-depth groups.
+- Paired-seed AUC audit: 3 seeds and 3 model pairs.
 
 Stop and investigate if any validation check fails.
 
