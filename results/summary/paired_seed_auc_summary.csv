@@ -1,0 +1,4 @@
+model_a,model_b,n_seeds,mean_delta_auc,std_delta_auc,model_a_wins,model_b_wins,ties
+XGBoost,sklearn_GBDT,3,0.002843025285112414,0.00029542887497775776,3,0,0
+XGBoost,sklearn_HistGB,3,-0.00021493671935631417,0.0004940305169985225,2,1,0
+sklearn_HistGB,sklearn_GBDT,3,0.0030579620044687283,0.0003661399110185884,3,0,0
