@@ -433,6 +433,29 @@ limitations are documented in
 These scripts analyze existing records without
 retraining the models.
 
+### Paired-Seed AUC Statistical Audit
+
+A supplementary paired-seed analysis compares the Test AUC of XGBoost, sklearn GBDT and sklearn HistGB using three matching random seeds (42, 123 and 2026) in the main experiment (maximum depth = 8).
+
+The analysis uses existing experimental records and does not perform additional model training.
+
+Run from the repository root:
+
+```bash
+python scripts/paired_seed_auc_analysis.py
+```
+
+Generated outputs:
+
+- `results/summary/paired_seed_auc_differences.csv`
+- `results/summary/paired_seed_auc_summary.csv`
+
+Detailed methodology, results, interpretation and limitations are documented in [Paired-Seed Statistical Audit](docs/paired_seed_statistical_audit.md).
+
+The results are descriptive comparisons based on three random seeds. They do not establish statistical significance. Differences in implementation and preprocessing should also be considered when interpreting the results.
+
+**Contribution:** ZHANG YU (2260032265) conducted the supplementary paired-seed analysis and prepared the statistical audit.
+
 ## 7. Experimental Results
 
 ### Updated XGBoost Results
