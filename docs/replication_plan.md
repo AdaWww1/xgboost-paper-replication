@@ -60,9 +60,9 @@ variants are outside the initial scope.
 The current download script extracts the first
 1,000,000 rows from the original dataset.
 
-This differs from the randomly selected subset
-described in the paper and will be recorded
-as a reproduction deviation.
+Exact equivalence to the 1M subset used in
+the original paper cannot be confirmed.
+This is recorded as a reproduction limitation.
 
 ### Data Splitting
 
@@ -303,7 +303,7 @@ full Higgs-1M reproduction results.
 
 | Item | Original Setting | Current Implementation | Reason or Status |
 |---|---|---|---|
-| Dataset subset | Higgs-1M subset | First 1M HIGGS rows | Current extraction method |
+| Dataset subset | Higgs-1M subset | First 1M HIGGS rows | Exact subset equivalence cannot be confirmed |
 | Data split | Exact procedure to be verified | 70/15/15 train/validation/test | Validation monitoring |
 | Input features | 28 | 28 | Feature selection corrected |
 | Tree method | Exact greedy | Library default | Explicit configuration pending |
@@ -347,8 +347,22 @@ The following settings will remain fixed:
 
 Only maximum tree depth will be changed.
 
-The extension will be conducted after
-the main experiment is validated.
+The extension experiment records are available
+for XGBoost, sklearn GBDT and sklearn HistGB
+at depths 4, 6 and 10.
+
+The existing depth-8 main experiments serve
+as the reference condition.
+
+All 27 extension records passed file-consistency
+validation. The final statistical analysis
+covers 36 records across all four depths.
+
+See [Final Statistical Analysis](final_results_analysis.md)
+for statistical results, figures and limitations.
+
+Independent model retraining and controlled
+timing comparisons remain outstanding.
 
 ## 10. Starting Code and References
 
