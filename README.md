@@ -180,11 +180,10 @@ The script is designed to extract
 `data/HIGGS_1M.csv`
 
 The current extraction method selects the
-first 1,000,000 rows of the original HIGGS
-dataset rather than a randomly sampled subset.
-
-This difference from the original paper
-is documented in the replication plan.
+first 1,000,000 rows of the original HIGGS dataset.
+Exact equivalence to the 1M subset used in the
+original paper cannot be confirmed.
+See the replication plan for this limitation.
 
 The downloaded dataset should not be
 committed to GitHub because of its size.
@@ -367,6 +366,37 @@ These commands process existing experiment outputs and do not retrain the models
 
 The statistical results remain preliminary and do not establish independent experimental reproducibility or controlled efficiency comparisons.
 
+### Final Three-Model Statistical Analysis
+
+The final analysis integrates 36 existing experiment
+records across three models, four maximum-depth
+settings and three random seeds.
+
+All 36 summary records matched their corresponding
+per-run CSV files.
+
+Run from the repository root:
+
+```bash
+python scripts/analyze_final_results.py
+python scripts/plot_final_results.py
+```
+
+Generated outputs:
+
+- `results/summary/final_seed_level_results.csv`
+- `results/summary/final_model_comparison.csv`
+- `results/summary/final_depth_summary.csv`
+- `results/figures/final_depth_auc_comparison.png`
+- `results/figures/final_depth_time_comparison.png`
+
+Detailed results, figures, claim assessments and
+limitations are documented in
+[Final Statistical Analysis](docs/final_results_analysis.md).
+
+These scripts analyze existing records without
+retraining the models.
+
 ## 7. Experimental Results
 
 ### Updated XGBoost Results
@@ -443,7 +473,7 @@ XGBoost and GBDT training and validation AUC curves across 500 boosting rounds a
 - Dependency installation and validation script execution have passed in an isolated environment; the original training environment and independent model retraining remain unverified.
 - The scikit-learn baselines are not exact reproductions of the original paper's benchmark.
 - Controlled timing comparisons across different implementations remain incomplete.
-- Maximum-depth extension records have passed file-consistency validation, but statistical analysis and interpretation remain pending.
+- Maximum-depth extension records have passed file-consistency validation, and statistical analysis and interpretation have been completed.
 
 The results remain preliminary until independent reruns, environment verification and controlled model comparisons are completed.
 
@@ -475,6 +505,8 @@ The results remain preliminary until independent reruns, environment verificatio
 - Corrected the pinned dependency file and completed independent clean-environment installation, dependency consistency checks, library imports and validation script execution.
 - Preserved the clean-environment validation log with actual hardware, software versions and source commit information.
 
+- Completed three-model statistical analysis and maximum-depth extension analysis, including 36/36 record consistency checks, statistical summaries and two comparison figures.
+
 ### Work in Progress
 
 - Independently rerunning the multi-seed experiments in a clean environment.
@@ -483,18 +515,18 @@ The results remain preliminary until independent reruns, environment verificatio
 - Evaluating the comparability of the scikit-learn baselines with the original paper.
 - Investigating remaining differences between the reproduced results and the original paper.
 - Establishing consistent experimental settings for controlled model comparisons.  
-- Performing statistical analysis and interpretation of the maximum-depth extension results.
+
 
 ### Planned Work
 
 - Complete controlled model comparisons.
-- Finalize cross-model statistical analysis using independently verified results.
+- Reassess statistical comparisons if independent experimental reruns become available.
 - Prepare the final reproduction report.
 - Prepare the final presentation.
 
 The preliminary experimental outputs and file-level consistency checks are complete.
 
-However, independent experimental reruns, verification of the original training environment, aligned timing comparisons and statistical interpretation of the extension experiments remain pending.
+However, independent experimental reruns, independent verification of the reported original training environment and aligned timing comparisons remain pending.
 
 Therefore, the full reproduction and comparative evaluation are still in progress.
 
