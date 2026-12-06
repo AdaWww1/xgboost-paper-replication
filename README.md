@@ -357,7 +357,7 @@ Validation evidence is available in [extension_validation_2026-12-01.log](logs/e
 
 The checks cover per-seed CSV records, training logs, summary CSV files, available learning curves and ROC file existence.
 
-These checks do not establish independent model retraining, identical computational environments or controlled timing equivalence. Statistical analysis and interpretation of the extension results remain pending.
+These checks do not establish independent model retraining, identical computational environments or controlled timing equivalence. Statistical analysis and interpretation of the extension results have been completed and are documented in the Final Three-Model Statistical Analysis section below.
 
 ### Statistical Analysis
 
@@ -543,26 +543,20 @@ The results remain preliminary until independent reruns, environment verificatio
 
 ### Work in Progress
 
-- Independently rerunning the multi-seed experiments in a clean environment.
-- Verifying the original training environment and runtime configuration.
-- Aligning tree construction, CPU thread settings and timing protocols.
-- Evaluating the comparability of the scikit-learn baselines with the original paper.
-- Investigating remaining differences between the reproduced results and the original paper.
-- Establishing consistent experimental settings for controlled model comparisons.  
+- Finalizing the reproduction report and validation documentation.
+- Reviewing the evidence, limitations and individual contributions.
+- Preparing the final presentation.
 
+### Remaining Reproducibility Limitations
 
-### Planned Work
+- Independent clean-environment model retraining has not been completed.
+- The original training environment has been reported, but actual runtime configurations have not been independently verified.
+- Tree construction methods, CPU thread settings and timing protocols are not fully aligned.
+- Exact equivalence to the original paper's experimental setup has not been established.
 
-- Complete controlled model comparisons.
-- Reassess statistical comparisons if independent experimental reruns become available.
-- Prepare the final reproduction report.
-- Prepare the final presentation.
+The main and extension experimental records, file-consistency validation, three-model statistical analysis and visualizations have been completed.
 
-The preliminary experimental outputs and file-level consistency checks are complete.
-
-However, independent experimental reruns, independent verification of the reported original training environment and aligned timing comparisons remain pending.
-
-Therefore, the full reproduction and comparative evaluation are still in progress.
+The current evidence partially supports reproduction of the original classification performance. Controlled training-efficiency comparisons remain inconclusive.
 
 ## 9. References
 
