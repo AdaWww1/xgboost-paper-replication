@@ -4,262 +4,380 @@
 **Paper:** Tianqi Chen and Carlos Guestrin, *XGBoost: A Scalable Tree Boosting System* (KDD 2016)  
 **Reproduction target:** Section 6.3, Table 3, HIGGS-1M classification  
 **Draft owner / integration:** Xinyi Zhang (2260031561)  
-**Status:** Working draft created November 29, 2026. **Not final; experiment results and verdicts are awaiting validation.**
+**Updated:** December 6, 2026
 
-> This Markdown file is a report assembly workspace. It is not the submitted English PDF. Replace each `[TO VERIFY]` or `[PENDING]` field using actual repository logs before final submission. Preserve the distinction between the paper's 2016 setup and the team's modern implementations.
+This working draft incorporates the final statistical analysis merged in PR #9. It remains subject to group review and final PDF preparation.
 
 ## 1. Introduction and Claims
 
 ### 1.1 Background
 
-Gradient tree boosting is a widely used method for supervised learning. Chen and Guestrin (2016) introduced XGBoost as a scalable tree boosting system with algorithmic and systems-level optimizations. Their paper evaluates both predictive quality and computational efficiency.
+Gradient tree boosting is a widely used method for supervised learning. Chen and Guestrin (2016) introduced XGBoost as a scalable tree boosting system with algorithmic and systems-level optimizations designed to improve predictive performance and computational efficiency.
 
-This project investigates a selected classification experiment rather than attempting to reproduce every component or dataset in the paper. The study focuses on the HIGGS-1M comparison reported in Section 6.3, Table 3, with particular attention to test area under the ROC curve (Test AUC) and average training time per tree.
+This project reproduces a selected classification experiment rather than attempting to reproduce every component of the original paper. The reproduction focuses on the HIGGS-1M benchmark reported in Section 6.3, Table 3, using Test AUC and average training time per tree as evaluation metrics.
 
 ### 1.2 Tested Claims
 
-**Claim 1 — Predictive performance:** Under a comparable classification configuration, XGBoost achieves Test AUC similar to the scikit-learn tree boosting baseline.
+**Claim 1 — Predictive performance:** Under comparable experimental conditions, XGBoost achieves Test AUC similar to the scikit-learn tree boosting baseline.
 
-**Claim 2 — Training efficiency:** Under a comparable configuration, XGBoost offers lower training time per tree than the paper's scikit-learn baseline.
+**Claim 2 — Training efficiency:** Under comparable experimental conditions, XGBoost offers lower training time per tree than the original paper's scikit-learn baseline.
 
-These are hypotheses to test, **not established conclusions of this reproduction**. The original Table 3 reference values copied into the existing replication plan are reproduced below; confirm them against the source paper before final PDF submission.
+Both claims are linked to Table 3 of Chen and Guestrin (2016).
 
-| Model in the 2016 reference table | Test AUC | Time per tree (s) |
+**Table 1. Original reference results**
+
+| Model | Test AUC | Time per Tree (s) |
 |---|---:|---:|
 | XGBoost | 0.8304 | 0.6841 |
 | scikit-learn | 0.8302 | 28.51 |
 
-**Scope:** HIGGS-1M binary classification with up to 500 boosting rounds, a maximum tree depth of 8, and learning rate 0.1. Replication of the original R.gbm and column-subsampling variants is outside the initial scope. Computational differences may prevent a strictly matched reproduction; such differences must be itemized rather than concealed.
+The reference results in Table 1 are taken from the original paper. The reproduction examines XGBoost and two modern scikit-learn implementations. The R.gbm and column-subsampling variants are outside the scope of this project.
 
 ## 2. Reproduction Setup
 
-### 2.1 Code and data provenance
+### 2.1 Code and Data Provenance
 
-- Original paper: Chen and Guestrin (2016), https://arxiv.org/abs/1603.02754.
-- Upstream XGBoost: https://github.com/dmlc/xgboost.
-- Upstream scikit-learn: https://github.com/scikit-learn/scikit-learn.
-- Team project: https://github.com/AdaWww1/xgboost-paper-replication.
-- Current model implementations: `scripts/train_higgs.py` (XGBoost), `scripts/train_sklearn_histgb.py` (HistGradientBoostingClassifier), and `scripts/train_sklearn.py` (GradientBoostingClassifier).
-- Local data preparation: `scripts/download_higgs.py`.
-- Implementation approach: The project uses the Python APIs of XGBoost and scikit-learn rather than reimplementing their underlying algorithms.
-- Third-party licenses: XGBoost is distributed under Apache-2.0, and scikit-learn under BSD-3-Clause.
-- Exact installed package versions, corresponding upstream releases and any directly copied or modified upstream source code remain subject to verification.
-- Detailed code provenance, official license references and the project-specific script inventory are documented in [code_provenance.md](code_provenance.md).
+- Original paper: https://arxiv.org/abs/1603.02754
+- Official XGBoost repository: https://github.com/dmlc/xgboost
+- Official scikit-learn repository: https://github.com/scikit-learn/scikit-learn
+- Team repository: https://github.com/AdaWww1/xgboost-paper-replication
 
-The local data script downloads the original HIGGS CSV archive from UCI and writes the **first 1,000,000 rows** into `data/HIGGS_1M.csv`. This is not necessarily the same subset-selection procedure as in the original paper.
+The project uses existing Python library APIs rather than reimplementing the underlying boosting algorithms.
 
-### 2.2 Task, splitting, and model parameters
+The independently verified installed versions are XGBoost 2.0.3 and scikit-learn 1.9.1. Their respective license types are Apache-2.0 and BSD-3-Clause.
 
-The data consists of a binary target and 28 numerical features. The current scripts use an approximately 70% training, 15% validation, and 15% test split. Within each of the seeds 42, 123, and 2026, the split is generated with `train_test_split`.
+No specific upstream source commit is claimed because the project has not independently established an upstream source checkout.
 
-| Variable | Current team implementation | Verification needed |
+The project-specific scripts, upstream references and remaining provenance limitations are documented in [Code Provenance](code_provenance.md).
+
+The input dataset is obtained from the UCI HIGGS dataset repository using `scripts/download_higgs.py`. The script extracts the first 1,000,000 records and saves them to `data/HIGGS_1M.csv`.
+
+Exact equivalence to the original paper's HIGGS-1M subset has not been established.
+
+### 2.2 Experimental Configuration
+
+The task is binary classification using 28 numerical input features. All three models use the same seed-specific data splitting procedure.
+
+**Table 2. Main experimental configuration**
+
+| Parameter | Configuration |
+|---|---|
+| Dataset | First 1,000,000 HIGGS records |
+| Training set | 70% |
+| Validation set | 15% |
+| Test set | 15% |
+| Random seeds | 42, 123, 2026 |
+| Boosting rounds or iterations | 500 |
+| Maximum tree depth | 8 |
+| Learning rate | 0.1 |
+| Classification metric | Test AUC |
+| Efficiency metric | Recorded time per tree |
+
+The three model implementations are:
+
+- **XGBoost:** `xgb.train()` with the binary logistic objective and AUC evaluation.
+- **sklearn GBDT:** `GradientBoostingClassifier`, with median imputation performed before model fitting.
+- **sklearn HistGB:** `HistGradientBoostingClassifier`, with max_leaf_nodes=255, l2_regularization=1.0 and early_stopping=False.
+
+The timing scopes differ. XGBoost measures the execution of `xgb.train()`, including per-round training and validation AUC evaluation. Both scikit-learn implementations measure `model.fit()` only. GBDT staged prediction and subsequent AUC curve calculations are outside the timed interval.
+
+Consequently, the recorded training times are not directly comparable as a controlled efficiency benchmark.
+
+### 2.3 Hardware and Software Environment
+
+The original training environment was reported by the model implementation workstream. Dependency installation and validation script execution were independently verified in a separate Google Colab environment.
+
+**Table 3. Reported training environment and verified validation environment**
+
+| Component | Reported original training environment | Independently verified environment |
 |---|---|---|
-| Dataset | First 1,000,000 HIGGS rows | Document original paper's sampling procedure |
-| Features | 28 numeric inputs | Check source data and processing |
-| Data splits | Train/validation/test = 70/15/15 | Document original paper's split |
-| Seeds | 42, 123, 2026 | Confirm actual seeds of every committed run |
-| XGBoost rounds | 500 | Check actual completed rounds |
-| XGBoost max_depth | 8 | Check logs/settings |
-| XGBoost eta | 0.1 | Check logs/settings |
-| XGBoost objective | binary:logistic | Check implementation |
-| XGBoost tree_method | Not explicitly set in current script | Verify actual backend setting; compare with paper |
-| XGBoost nthread | Not explicitly set in current script | Record thread count and hardware |
-| sklearn HistGB model | HistGradientBoostingClassifier | Modern supplementary baseline |
-| sklearn HistGB parameters | 500 iterations, depth 8, learning rate 0.1, max_leaf_nodes 255, l2_regularization 1.0, early_stopping=False | Confirm actual fitted iterations |
-| sklearn GBDT model | GradientBoostingClassifier | Conventional gradient boosting baseline; historical equivalence not established |
-| sklearn GBDT parameters | 500 estimators, depth 8, learning rate 0.1 | Confirm actual fitted estimators |
-| GBDT preprocessing | Median imputation | Document preprocessing differences |
+| Operating system | Windows | Linux x86_64 |
+| CPU | AMD Ryzen 7 6800HS Creator Edition | Intel Xeon @ 2.20 GHz |
+| Available logical CPUs | Not independently established | 2 |
+| Memory | 16 GB | 12 GiB |
+| Python | 3.14.7 | 3.13.18 |
+| XGBoost | 2.0.3 | 2.0.3 |
+| scikit-learn | 1.9.1 | 1.9.1 |
+| pandas | 3.0.6 | 3.0.6 |
+| NumPy | 2.5.3 | 2.5.3 |
+| Matplotlib | 3.11.2 | 3.11.2 |
 
-The existing XGBoost training-time calculation measures elapsed wall time for `xgb.train()`, including per-round training and validation AUC evaluation. Both scikit-learn implementations measure the elapsed time of `model.fit()` only. These timing scopes differ, and CPU resource usage has not been fully verified. Therefore, the recorded training times should not be interpreted as a controlled efficiency comparison.
+On December 5, 2026, the pinned dependencies were installed successfully in an isolated Google Colab environment. All five required libraries imported successfully, and pip check reported no broken requirements.
 
-### 2.3 Environment record — complete after B provides evidence
+The XGBoost and extension validation scripts also executed successfully.
 
-| Property | Verified value | Evidence |
-|---|---|---|
-| Operating system | [PENDING] | [B: capture runtime output] |
-| Python | [PENDING] | [B: `python --version`] |
-| XGBoost | [PENDING] | [B: installed version] |
-| scikit-learn | [PENDING] | [B: installed version] |
-| NumPy, pandas, matplotlib | [PENDING] | [B: installed versions] |
-| CPU model / available threads | [PENDING] | [B: machine record] |
-| Memory | [PENDING] | [B: machine record] |
-| Training runtime (per model/seed) | [PENDING] | [B: measured log] |
-| Tested clean install / command | [PENDING] | [B: fresh Colab or conda execution] |
+Evidence: [Clean environment validation log](../logs/clean_environment_validation_2026-12-05.log), source commit `87f17cab4dde7e54a61af6845be6223b5ca575b8`.
 
-**Do not substitute version strings from an unverified requirements file for installed versions.** The current `requirements.txt` needs syntax repair and environment testing.
+This verification establishes dependency installation and validation script execution, not independent model retraining or verification of the original training hardware.
 
-### 2.4 Deviations from the original paper
+### 2.4 Deviations from the Original Paper
 
-| Item | Original setup / reference | Team setup | Reason and consequence |
+**Table 4. Reproduction deviations and their implications**
+
+| Item | Original setup or reference | Current setup | Reason or implication |
 |---|---|---|---|
-| HIGGS subset selection | Randomly selected subset (Sections 6.2 and 6.3) | First 1,000,000 HIGGS records | Simplified data preparation; sample composition may differ |
-| Train/test protocol | Exact split for Table 3 not explicitly reported | 70/15/15 train/validation/test | Supports validation monitoring but limits direct comparability |
-| Input features | 28 numerical features | 28 numerical features | Consistent with the original dataset |
-| Boosting rounds | 500 trees | 500 rounds or iterations | Matches the intended experimental budget |
-| Maximum tree depth | 8 | 8 in the main experiments | Matches the original setting |
-| Learning rate | 0.1 | 0.1 | Matches the original setting |
-| Column subsampling | None for the main Table 3 reference | Not explicitly configured in the XGBoost script | Actual runtime configuration requires verification |
-| XGBoost tree construction | Exact greedy algorithm | Tree method not explicitly configured | Algorithmic equivalence has not been established |
-| scikit-learn baseline | Exact greedy tree boosting implementation | HistGradientBoostingClassifier and GradientBoostingClassifier | HistGB is a modern supplementary baseline; GBDT provides a conventional comparison |
-| Software versions | Historical implementations used in the 2016 study | Modern libraries; exact versions pending | Implementation and optimization differences may affect results |
-| Hardware | Dell PowerEdge R420, two eight-core Intel Xeon E5-2470 CPUs at 2.3 GHz, 64 GB RAM | [PENDING] | Hardware equivalence has not been established |
-| CPU resources | All available cores unless otherwise specified, subject to implementation capabilities | Thread configuration not explicitly established | Direct efficiency comparisons require qualification |
-| Timing protocol | Time per tree reported in Table 3; detailed timing boundaries not explicitly reported | XGBoost training includes per-round AUC evaluation; sklearn measures model.fit() only | Timing scopes differ across current implementations |
-| Random seeds | Not explicitly reported for Table 3 | 42, 123, 2026 | Added repeated-run statistics |
+| HIGGS subset | Original HIGGS-1M subset | First 1,000,000 HIGGS rows | Exact subset equivalence cannot be established |
+| Data splitting | Exact Table 3 split not established | 70/15/15 | Supports validation monitoring but limits direct comparability |
+| Input features | 28 | 28 | Consistent feature count |
+| Boosting budget | 500 trees | 500 rounds or iterations | Matches the intended budget |
+| Maximum depth | 8 | 8 in the main experiments | Matches the intended setting |
+| Learning rate | 0.1 | 0.1 | Matches the intended setting |
+| XGBoost tree construction | Exact greedy benchmark | Not explicitly configured | Algorithmic equivalence not established |
+| Column subsampling | None for the main reference | Not explicitly configured | Actual runtime setting not independently verified |
+| sklearn implementation | Historical benchmark | GBDT and HistGB | Modern implementations are not established as equivalent |
+| Software | Historical implementations | Versions in Table 3 | Implementation differences may affect results |
+| Hardware | Original benchmark server | Reported AMD Ryzen training environment | Hardware equivalence not established |
+| CPU resources | Original benchmark configuration | Actual thread usage not independently established | Limits efficiency comparisons |
+| Timing protocol | Time per tree reported in Table 3 | Different XGBoost and sklearn timing scopes | Controlled efficiency comparison not established |
+| Random seeds | Not explicitly reported for Table 3 | 42, 123, 2026 | Enables repeated-run statistics |
 
-The original experimental settings and reference results were verified against Sections 6.2 and 6.3 and Table 3 of Chen and Guestrin (2016). Matching selected hyperparameters does not establish full experimental equivalence because data selection, tree construction methods, computational resources and timing protocols may differ.
+Matching selected hyperparameters does not establish full equivalence to the original experimental configuration.
 
-## 3. Results — insert only validated evidence
+## 3. Results
 
 ### 3.1 Experimental Record Validation
 
-An initial file-consistency audit was performed in Google Colab on November 26, 2026. All three XGBoost records failed the training-time consistency check because the result CSV files did not match the corresponding training logs.
+An initial XGBoost file-consistency audit on November 26, 2026 identified mismatches between recorded training times in the CSV files and corresponding logs.
 
-Following the updated experimental outputs and the reorganization of the repository directories, a second validation was performed on November 29, 2026.
+Following updated experimental outputs, subsequent validation established consistency among the committed records.
 
-The updated `scripts/validate_results.py` successfully checked all three XGBoost seeds, including result records, training logs, 500-round AUC curves, and required ROC files.
+**Table 5. Validation evidence**
 
-**XGBoost validation result: 3/3 PASS.**
+| Validation | Outcome |
+|---|---|
+| XGBoost main record consistency | 3/3 PASS |
+| Three-model basic main record checks | 9/9 PASS, previously reported |
+| Maximum-depth extension record checks | 27/27 PASS |
+| Final summary-to-per-run CSV consistency | 36/36 records matched |
+| Clean-environment dependency verification | PASS |
 
-| Seed | Test AUC | Time per Tree (s) | Validation |
-|---|---:|---:|---|
-| 42 | 0.832240 | 0.167069 | PASS |
-| 123 | 0.830218 | 0.194028 | PASS |
-| 2026 | 0.831036 | 0.181775 | PASS |
+The final analysis covers nine main experiment records and 27 extension experiment records.
 
-A separate basic CSV/log consistency check was also performed for XGBoost, sklearn HistGB, and sklearn GBDT across the same three random seeds.
+The final analysis was generated from source commit `efc953ba1f3506206cc8a3f26e56c9cb136f6131` and integrated into main through PR #9, merge commit `427f3d5`.
 
-**Three-model basic consistency result: 9/9 PASS.**
+These checks establish the consistency of existing experimental records within the scope of the implemented checks. No additional model training was performed during the final statistical analysis.
 
-The latest XGBoost records were then successfully processed using the data synchronization, statistical analysis, and visualization scripts.
+### 3.2 Main Model Comparison
 
-The updated XGBoost results were:
+All three models use maximum depth 8, learning rate 0.1 and 500 boosting rounds or iterations.
 
-- Mean Test AUC: 0.831164
-- Sample standard deviation of Test AUC: 0.001017
-- Mean time per tree: 0.180957 seconds
-- Sample standard deviation of time per tree: 0.013498 seconds
+The statistics in Table 6 report the mean and sample standard deviation across three random seeds.
 
-Total training times in the preliminary analysis input were derived from time per tree multiplied by 500 boosting rounds, rather than independently measured.
+**Table 6. Main experiment results**
 
-These results establish consistency among the committed experimental artifacts and successful execution of the analysis pipeline.
-
-However, file-level validation does not replace independent model retraining or fresh-environment reproducibility testing. These additional checks remain pending.
-
-### 3.2 Three-Model Statistical Summary
-
-The latest committed experimental records cover three models across three random seeds: 42, 123 and 2026.
-
-All three implementations use 500 boosting rounds or iterations, a maximum tree depth of 8, and a learning rate of 0.1. The same seed-specific data splitting procedure is used.
-
-The results below report the mean and sample standard deviation across the three runs.
-
-| Model | Test AUC (Mean ± SD) | Time per Tree (s, Mean ± SD) |
+| Model | Test AUC (Mean ± SD) | Recorded Time per Tree (s, Mean ± SD) |
 |---|---:|---:|
 | XGBoost | 0.831164 ± 0.001017 | 0.180957 ± 0.013498 |
 | sklearn GBDT | 0.828321 ± 0.000728 | 13.693213 ± 0.336326 |
 | sklearn HistGB | 0.831379 ± 0.000691 | 0.059546 ± 0.001169 |
 
-**Model implementation details:**
+The three models achieve similar mean Test AUC values. HistGB records a slightly higher mean AUC than XGBoost, while conventional GBDT records a slightly lower value.
 
-- XGBoost: `xgb.train()` with maximum depth 8, learning rate 0.1 and 500 boosting rounds.
-- sklearn GBDT: `GradientBoostingClassifier` with 500 estimators, maximum depth 8 and learning rate 0.1.
-- sklearn HistGB: `HistGradientBoostingClassifier` with 500 iterations, maximum depth 8, 255 maximum leaf nodes, L2 regularization of 1.0 and early stopping disabled.
+The observed differences are descriptive. Three runs per model do not establish statistical significance or formal performance equivalence.
 
-The sklearn GBDT implementation provides a conventional gradient boosting baseline. However, it has not been verified as an exact reproduction of the historical scikit-learn implementation used in the original paper.
+HistGB is a supplementary modern histogram-based baseline. GBDT provides a conventional gradient boosting comparison, but its equivalence to the historical scikit-learn benchmark has not been established.
 
-HistGB is included as a supplementary modern histogram-based baseline rather than an equivalent reproduction of the original benchmark.
+### 3.3 Paper vs. Ours
 
-**Validation status:**
+**Table 7. Comparison with the original paper**
 
-The XGBoost records passed the implemented file-consistency validation for all three seeds (3/3 PASS). A separate basic CSV/log consistency check across the three models also passed (9/9 PASS).
+| Metric | Paper | Ours (Mean ± SD) |
+|---|---:|---:|
+| XGBoost Test AUC | 0.8304 | 0.831164 ± 0.001017 |
+| XGBoost time/tree (s) | 0.6841 | 0.180957 ± 0.013498 |
+| sklearn reference vs. current GBDT Test AUC | 0.8302 | 0.828321 ± 0.000728 |
+| sklearn reference vs. current GBDT time/tree (s) | 28.51 | 13.693213 ± 0.336326 |
 
-These checks establish consistency of the committed records but do not demonstrate independent experimental reproducibility.
+Table 7 compares the same reported metrics but does not establish identical experimental settings.
 
-**Timing limitations:**
+**Table 8. Numerical differences from the paper**
 
-The reported time-per-tree values are descriptive measurements rather than a fully controlled efficiency comparison. XGBoost training time includes evaluation on training and validation data during boosting, whereas the sklearn scripts measure the model fitting operation without including the subsequent staged AUC calculations.
+| Metric | Signed difference | Absolute difference | Relative difference |
+|---|---:|---:|---:|
+| XGBoost Test AUC | +0.000764 | 0.000764 | +0.092% |
+| XGBoost time/tree (s) | -0.503143 | 0.503143 | -73.548% |
+| sklearn GBDT Test AUC | -0.001879 | 0.001879 | -0.226% |
+| sklearn GBDT time/tree (s) | -14.816787 | 14.816787 | -51.970% |
 
-CPU thread settings, hardware conditions and complete environment information have not yet been fully established. Therefore, the observed timing differences should not be interpreted as definitive model speedup ratios.
+Signed difference = Ours − Paper.
 
-The results provide preliminary evidence for comparing predictive performance and computational behavior. Further controlled experiments and independent reruns are required before drawing final conclusions.
+Absolute difference = magnitude of the signed difference.
 
-### 3.3 Paper vs. Ours (placeholder)
+Relative difference (%) = 100 × (Ours − Paper) / Paper.
 
-| Metric | Paper result | Our validated result | Absolute difference | Relative difference | Same setting? |
-|---|---:|---:|---:|---:|---|
-| XGBoost Test AUC | 0.8304 | [PENDING] | [PENDING] | [PENDING] | [TO VERIFY] |
-| XGBoost time/tree (s) | 0.6841 | [PENDING] | [PENDING] | [PENDING] | [TO VERIFY] |
-| Original-paper-aligned sklearn AUC | 0.8302 | [PENDING] | [PENDING] | [PENDING] | [TO VERIFY] |
-| Original-paper-aligned sklearn time/tree (s) | 28.51 | [PENDING] | [PENDING] | [PENDING] | [TO VERIFY] |
+The differences were calculated using the full-precision means from the final statistical CSV.
 
-For each result, compute **signed difference** = Ours − Paper, **absolute difference** = |Ours − Paper|, and **relative difference (%)** = 100 × (Ours − Paper)/Paper. Explain both magnitude and sign. Only compare numerically across unmatched environments with clear qualification.
+The training-time differences are numerical reference gaps only. They must not be interpreted as controlled speed improvements because the implementations, hardware and timing protocols are not fully matched.
 
-### 3.4 Figures and traceability
+HistGB has no direct counterpart in the original reference table and is therefore excluded from the direct Paper vs. Ours comparison.
 
-- **Figure 1:** Test AUC comparison across matched models/seeds — [C TO PROVIDE].
-- **Figure 2:** Training time per tree comparison with hardware/timing caveats — [C TO PROVIDE].
-- **Figure 3:** Train/validation AUC learning curves — [C TO PROVIDE / VALIDATE].
-- **Traceability table:** For every table cell or plotted series, cite the exact per-seed CSV/log filename, validated commit SHA and generating script — [C TO PROVIDE].
+### 3.4 Result Traceability
+
+The final tables and figures are derived from existing experimental records.
+
+**Table 9. Result sources**
+
+| Reported result | Source |
+|---|---|
+| Original reference values | Chen and Guestrin (2016), Table 3 |
+| Main model comparison | `results/summary/final_model_comparison.csv` |
+| Per-seed results | `results/summary/final_seed_level_results.csv` |
+| Maximum-depth statistics | `results/summary/final_depth_summary.csv` |
+| Original experiment logs | `logs/xgboost/`, `logs/sklearn_gbdt/`, `logs/sklearn_histgb/` |
+| Statistical calculations | `scripts/analyze_final_results.py` |
+| Final figures | `scripts/plot_final_results.py` |
+
+For example, the XGBoost seed-42 main result can be traced to:
+
+- `results/xgboost/higgs_xgb_seed42.csv`
+- `logs/xgboost/higgs_xgb_seed42.log`
+
+The other seed records follow the corresponding model-specific naming conventions. Extension records are organized by maximum-depth subdirectories.
+
+Additional validation evidence is preserved in:
+
+- [XGBoost validation log](../logs/xgboost_validation_2026-12-02.log)
+- [Extension validation log](../logs/extension_validation_2026-12-01.log)
+- [Clean environment validation log](../logs/clean_environment_validation_2026-12-05.log)
 
 ## 4. Analysis of Discrepancies
 
-### 4.1 Verdicts
+### 4.1 Claim Verdicts
 
-| Tested claim | Verdict | Required evidence |
+**Table 10. Assessment of the tested claims**
+
+| Claim | Verdict | Evidence and qualification |
 |---|---|---|
-| Claim 1: Similar classification quality | **[PENDING: choose Supported / Partially Supported / Not Supported / Inconclusive]** | Validated AUC comparison with same split and matched model setup |
-| Claim 2: Training efficiency advantage | **[PENDING: choose verdict]** | Validated timing on comparable hardware and timing boundaries |
+| Comparable predictive performance | Partially Supported | The recorded XGBoost mean AUC is close to the paper reference, and all three current implementations achieve similar AUC values |
+| Higher training efficiency under comparable conditions | Inconclusive | XGBoost records lower time per tree than conventional GBDT, but timing scopes and computational configurations are not fully matched |
 
-The current records are insufficient for a final efficiency verdict.
+The predictive performance result provides partial support for the original classification claim. It does not establish exact equivalence of datasets, implementations or statistical performance.
 
-### 4.2 Evidence-backed explanations
+The efficiency claim remains inconclusive. A controlled timing comparison is required to establish an implementation-level efficiency advantage.
 
-Potential contributors to observed differences include sample selection, data partitioning, the XGBoost tree-construction backend, historical versus current library implementations, and hardware/timing protocols. These are **possible explanations**, not proven causes. C should support at least the main explanation with controlled checks or reruns whenever feasible, and quantify how each measured change affects AUC or time/tree.
+### 4.2 Evidence-Based Discrepancy Analysis
 
-## 5. Extension — maximum tree depth
+The numerical discrepancies are quantified in Table 8.
 
-**Question:** How does maximum tree depth affect the accuracy–training-time trade-off on HIGGS-1M?
+The repository provides evidence for several differences between the current experiment and the historical benchmark:
 
-**Planned design:** Change `max_depth` only, with candidate values 4, 6, 8, and 10. Keep dataset sampling, split procedure, learning rate, boosting rounds, random seeds and computational environment matched across conditions. The final study must record actual runs rather than inferred values.
+1. **Dataset preparation:** The download script extracts the first one million HIGGS records. Exact equivalence to the original subset is not established.
+2. **Model implementation:** Inspection of the current training scripts confirms that XGBoost's tree method and thread count are not explicitly configured. The modern scikit-learn implementations also differ from the historical benchmark.
+3. **Timing protocol:** Source-code inspection confirms that XGBoost includes per-round AUC evaluation inside the timed interval, whereas the scikit-learn implementations measure model fitting only.
+4. **Computational environment:** The original training environment reported in the README and the independently verified Colab environment differ. Neither establishes hardware equivalence to the original paper.
+5. **Artifact consistency:** The initial XGBoost timing mismatch was resolved in the updated committed records, as supported by subsequent file-consistency checks.
 
-| max_depth | Seeds | Mean Test AUC ± SD | Mean time/tree ± SD | Actual budget / notes |
-|---|---|---|---|---|
-| 4 | 42, 123, 2026 | [PENDING] | [PENDING] | [PENDING] |
-| 6 | 42, 123, 2026 | [PENDING] | [PENDING] | [PENDING] |
-| 8 | 42, 123, 2026 | [PENDING] | [PENDING] | [PENDING] |
-| 10 | 42, 123, 2026 | [PENDING] | [PENDING] | [PENDING] |
+These checks establish the presence of methodological differences, but they do not isolate or quantify the individual causal effect of each difference.
 
-**Interpretation:** [C TO WRITE using validated measurements]. If reduced-scale experiments become necessary, document the scale and explain which comparisons remain valid.
+Independent controlled reruns would be needed to determine how much each factor contributes to the observed numerical gaps.
 
-## 6. Conclusion — complete after validation
+## 5. Extension Experiment — Maximum Tree Depth
 
-**One-sentence overall verdict:** [PENDING: Reproduced / Partially reproduced / Not reproduced, supported by final evidence].
+### 5.1 Research Question and Design
 
-Summarize lessons about artifact consistency, controlled model comparisons, dependency pinning, and the challenges of comparing present-day implementations against older published benchmarks. Avoid definitive speedup claims until timing evidence is validated.
+How does maximum tree depth affect predictive performance and recorded training time?
+
+The extension investigates whether increasing model capacity improves classification performance and whether additional depth produces diminishing gains.
+
+The experiment varies maximum tree depth across 4, 6, 8 and 10 while retaining the dataset, seed-specific splitting procedure, learning rate and boosting budget within each implementation.
+
+The existing depth-8 main experiment records serve as the reference condition. Depths 4, 6 and 10 use the extension records.
+
+Each model-depth condition contains three seeds and 500 boosting rounds or iterations.
+
+### 5.2 Extension Results
+
+**Table 11. Maximum-depth extension statistics**
+
+| Model | Depth | Test AUC (Mean ± SD) | Time/Tree (s, Mean ± SD) |
+|---|---:|---:|---:|
+| XGBoost | 4 | 0.816345 ± 0.001075 | 0.140343 ± 0.001294 |
+| XGBoost | 6 | 0.826925 ± 0.000909 | 0.156688 ± 0.012831 |
+| XGBoost | 8 | 0.831164 ± 0.001017 | 0.180957 ± 0.013498 |
+| XGBoost | 10 | 0.832031 ± 0.000864 | 0.173789 ± 0.007987 |
+| sklearn GBDT | 4 | 0.815172 ± 0.001101 | 6.663094 ± 0.075792 |
+| sklearn GBDT | 6 | 0.824279 ± 0.000949 | 10.082652 ± 0.089739 |
+| sklearn GBDT | 8 | 0.828321 ± 0.000728 | 13.693213 ± 0.336326 |
+| sklearn GBDT | 10 | 0.829487 ± 0.000884 | 16.536146 ± 0.063429 |
+| sklearn HistGB | 4 | 0.816089 ± 0.001267 | 0.021458 ± 0.000149 |
+| sklearn HistGB | 6 | 0.826987 ± 0.000820 | 0.033817 ± 0.000334 |
+| sklearn HistGB | 8 | 0.831379 ± 0.000691 | 0.059546 ± 0.001169 |
+| sklearn HistGB | 10 | 0.831736 ± 0.001402 | 0.057948 ± 0.001412 |
+
+![Effect of maximum tree depth on Test AUC](../results/figures/final_depth_auc_comparison.png)
+
+**Figure 1. Effect of maximum tree depth on Test AUC.** Error bars represent sample standard deviation across three seeds. The vertical axis is truncated.
+
+Figure 1 shows increasing mean Test AUC across the tested maximum-depth settings for all three models.
+
+The mean AUC improvement between depths 8 and 10 is approximately 0.000866 for XGBoost, 0.001165 for GBDT and 0.000357 for HistGB.
+
+These gains are smaller than the improvements observed between shallower depth settings, suggesting diminishing performance returns within the tested range.
+
+![Effect of maximum tree depth on recorded training time](../results/figures/final_depth_time_comparison.png)
+
+**Figure 2. Effect of maximum tree depth on recorded training time.** The vertical axis uses a logarithmic scale. Error bars represent sample standard deviation across three seeds.
+
+As shown in Figure 2, GBDT records increasing training time across all four depth settings. XGBoost and HistGB record slightly lower mean training times at depth 10 than at depth 8.
+
+The current results therefore do not support a universal claim that increasing maximum depth always increases measured training time.
+
+### 5.3 Interpretation and Limitations
+
+The extension indicates that increasing maximum tree depth can improve predictive performance within the tested configurations, while the additional AUC gain becomes smaller at greater depths.
+
+However, identical boosting-round budgets do not necessarily imply identical computational costs.
+
+HistGB retains a fixed max_leaf_nodes=255 constraint across all depth settings. This additional capacity constraint may influence the depth-10 results. Whether individual fitted trees reached this limit has not been established.
+
+Actual runtime resource equivalence across depth conditions has not been independently verified.
+
+The extension provides descriptive evidence about model capacity and recorded computational behavior, rather than a controlled efficiency benchmark.
+
+## 6. Conclusion
+
+**Overall verdict: Partially reproduced.**
+
+The current HIGGS-1M experiments produce XGBoost classification performance numerically close to the reference result reported by Chen and Guestrin (2016).
+
+The main and extension experiments provide three-seed statistical results, traceable experimental records and reproducible analysis scripts.
+
+The maximum-depth extension suggests diminishing AUC gains at greater tested depths, while recorded timing trends vary across implementations.
+
+The original training-efficiency claim remains inconclusive because the dataset selection, historical implementations, tree construction settings, hardware resources and timing protocols are not fully aligned.
+
+Successful dependency installation and file-consistency validation do not replace independent full model retraining.
+
+Therefore, the project establishes partial reproduction of the original predictive-performance result rather than complete experimental equivalence.
 
 ## 7. References
 
-1. Chen, T., & Guestrin, C. (2016). *XGBoost: A Scalable Tree Boosting System*. Proceedings of KDD 2016. https://arxiv.org/abs/1603.02754
-2. XGBoost project repository. https://github.com/dmlc/xgboost
-3. scikit-learn project repository. https://github.com/scikit-learn/scikit-learn
-4. UCI Machine Learning Repository, HIGGS dataset. [Add exact dataset citation and access information.]
-5. MIAE01. *Research Paper Replication Instruction*, 2026–2027.
+1. Chen, T., and Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining. https://doi.org/10.1145/2939672.2939785
+2. XGBoost official repository. https://github.com/dmlc/xgboost
+3. scikit-learn official repository. https://github.com/scikit-learn/scikit-learn
+4. UCI Machine Learning Repository. HIGGS dataset.
+5. MIAE01. Research Paper Replication Instruction, Academic Year 2026–2027.
 
-## 8. Contribution Statement — verify with the group before submission
+The exact dataset citation and access information should be confirmed before final PDF submission.
 
-- **Xinyi Zhang (2260031561):** Overall experimental planning, reproduction protocol, validation and integration workflows, README and report coordination.
-- **Qiongwen Zhang (2260032491):** Dataset preparation, training implementations, primary experimental runs, model outputs, environment verification. **[Update with verified final contributions.]**
-- **ZHANG YU (2260032265):** Statistical analysis scripts, preliminary visualizations, comparison and extension analysis. **[Update with verified final contributions.]**
+## 8. Contribution Statement
 
-Contribution claims must match members' Git histories and actual work.
+- **Xinyi Zhang (2260031561):** Overall project planning, experimental design, reproduction protocol, record validation, independent environment verification, repository integration, three-model statistical integration, extension summaries, final visualizations, documentation and report coordination.
+- **Qiongwen Zhang (2260032491):** Dataset preparation, XGBoost and scikit-learn implementations, main and extension experimental training, original result records and logs, dependency corrections and original training environment documentation.
+- **ZHANG YU (2260032265):** Original preliminary statistical analysis framework, preliminary analysis materials, visualizations and model comparison work.
 
-## 9. AI Usage Statement — truthful disclosure required
+The contribution statement reflects the currently documented work and should be confirmed by all members before final submission.
 
-**Draft for the team's review (edit to match actual uses):** "AI assistance was used for drafting and improving documentation, structuring the reproduction plan, and assisting with validation/checklist design. All experimental results, code execution, numerical analysis and scientific claims are the responsibility of the group and must be independently reviewed and verified. AI-generated suggestions were not treated as experimental evidence."
+## 9. AI Usage Statement
 
-**[TO CONFIRM WITH EACH MEMBER]:** Tools used, whether AI assisted with code, analysis or report text, and what human verification took place. Do not imply manual independence for work that used AI; do not claim tools were used by members unless confirmed.
+ChatGPT assisted the project integration workstream with experimental planning, code generation, debugging, statistical analysis implementation, validation workflows, documentation drafting and interpretation.
+
+The final statistical analysis used committed experimental records. AI-generated suggestions were not treated as new experimental measurements.
+
+The project members remain responsible for code execution, verification of numerical results, scientific interpretation and the accuracy of the submitted report.
+
+Additional AI usage by individual members must be confirmed before final PDF submission.
 
 ---
 
-**Before PDF export:** Reconcile every placeholder; verify all numbers against final GitHub logs and version-tagged code; number/cite figures and tables in the narrative; confirm group number and required filename; check the separate Presentation Instruction for slides.
+**Before final PDF submission:** Confirm the group number and required filename, complete the dataset citation, confirm individual contributions and AI disclosures, review applicable upstream license notices, and reconcile the final report with the submitted repository version.
